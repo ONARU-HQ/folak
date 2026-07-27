@@ -88,7 +88,7 @@ function Hero() {
               <div>
                 <div className="text-xs uppercase tracking-widest text-cream/70">Today's hero</div>
                 <div className="font-display text-2xl md:text-3xl">Smoky Party Jollof</div>
-                <div className="mt-1 text-xs text-cream/70">by Chef Adaeze · Ikoyi</div>
+                <div className="mt-1 text-xs text-cream/70">by Folak Kitchen · Ikoyi</div>
               </div>
               <div className="text-right">
                 <div className="font-display text-2xl md:text-3xl">₦8,500</div>
@@ -306,7 +306,7 @@ function DownloadApp() {
                 <img src={IMG.egusi} alt="" className="h-2/3 w-full object-cover" loading="lazy" />
                 <div className="p-4 text-warm-black">
                   <div className="font-display text-lg leading-tight">Egusi & Pounded Yam</div>
-                  <div className="mt-1 text-[10px] opacity-60">by Chef Bimbo</div>
+                  <div className="mt-1 text-[10px] opacity-60">by Folak Kitchen</div>
                   <div className="mt-3 h-8 rounded-xl gradient-gold" />
                 </div>
               </div>
