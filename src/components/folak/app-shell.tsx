@@ -67,11 +67,11 @@ export function AppBackBar({ title, right }: { title: string; right?: ReactNode 
 }
 
 const TABS = [
-  { to: "/app", i: Home, l: "Home", exact: true },
-  { to: "/app/search", i: Search, l: "Search" },
-  { to: "/app/orders", i: Receipt, l: "Orders" },
-  { to: "/app/rewards", i: Gift, l: "Rewards" },
-  { to: "/app/profile", i: User, l: "You" },
+  { to: "/app", i: Home, l: "Home", exact: true as boolean | undefined },
+  { to: "/app/search", i: Search, l: "Search", exact: undefined as boolean | undefined },
+  { to: "/app/orders", i: Receipt, l: "Orders", exact: undefined as boolean | undefined },
+  { to: "/app/rewards", i: Gift, l: "Rewards", exact: undefined as boolean | undefined },
+  { to: "/app/profile", i: User, l: "You", exact: undefined as boolean | undefined },
 ] as const;
 
 function AppTabBar() {

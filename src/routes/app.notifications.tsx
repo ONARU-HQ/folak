@@ -26,8 +26,8 @@ const GROUPS = [
   {
     when: "Yesterday",
     items: [
-      { i: Tag, l: "SUNDAY30 unlocked", t: "12:04 PM", body: "30% off swallow this weekend only.", tone: "info" as const },
-      { i: Sparkles, l: "New drop: Ofada Sauce", t: "9:41 AM", body: "Slow-cooked with locust bean and palm oil.", tone: "info" as const },
+      { i: Tag, l: "SUNDAY30 unlocked", t: "12:04 PM", body: "30% off swallow this weekend only.", unread: false, tone: "info" as const },
+      { i: Sparkles, l: "New drop: Ofada Sauce", t: "9:41 AM", body: "Slow-cooked with locust bean and palm oil.", unread: false, tone: "info" as const },
     ],
   },
 ];
