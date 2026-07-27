@@ -17,13 +17,13 @@ export const Route = createFileRoute("/tracking")({
 function Tracking() {
   const steps = [
     { i: CheckCircle2, l: "Order confirmed", t: "6:14 PM", done: true },
-    { i: ChefHat, l: "Chef Adaeze is cooking", t: "6:18 PM", done: true },
+    { i: ChefHat, l: "Folak Kitchen is cooking", t: "6:18 PM", done: true },
     { i: Package, l: "Packed & sealed warm", t: "6:34 PM", done: true, current: true },
     { i: Bike, l: "Rider on the way", t: "Est. 6:52 PM", done: false },
   ];
   return (
     <PageShell>
-      <PageHeader eyebrow="Order #FLK-8241" title="Arriving in 18 min." description="Chef Adaeze packed your Party Jollof at 6:34 PM. Sit tight — it's on the move.">
+      <PageHeader eyebrow="Order #FLK-8241" title="Arriving in 18 min." description="Folak Kitchen packed your Party Jollof at 6:34 PM. Sit tight — it's on the move.">
         <Badge tone="success" dot={false}><CheckCircle2 className="size-3"/> Order placed</Badge>
       </PageHeader>
       <section className="mx-auto max-w-6xl px-6 md:px-8 pb-20">
