@@ -20,7 +20,7 @@ const GROUPS = [
     items: [
       { i: Bike, l: "Emeka is 5 minutes away", t: "6:56 PM", body: "Order #FLK-8241 · Please meet at the gate.", unread: true, tone: "gold" as const },
       { i: ChefHat, l: "Kitchen has started your order", t: "6:18 PM", body: "Party Jollof ×2 · Chapman", unread: true, tone: "gold" as const },
-      { i: Gift, l: "You earned 240 Folak points", t: "6:12 PM", body: "Redeem 10,000 pts for a free meal.", tone: "success" as const },
+      { i: Gift, l: "You earned 240 Folak points", t: "6:12 PM", body: "Redeem 10,000 pts for a free meal.", unread: false, tone: "success" as const },
     ],
   },
   {
