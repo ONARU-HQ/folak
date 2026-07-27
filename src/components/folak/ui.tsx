@@ -336,11 +336,11 @@ export const IMG = {
 };
 
 export const MEALS: Meal[] = [
-  { id: "jollof", name: "Smoky Party Jollof", chef: "Chef Adaeze", price: 8500, rating: 4.9, minutes: 32, image: heroJollof, tag: "Chef's pick", category: "meals" },
-  { id: "egusi", name: "Egusi & Pounded Yam", chef: "Chef Bimbo", price: 9200, rating: 4.9, minutes: 38, image: egusiImg, tag: "Signature", category: "soups" },
-  { id: "suya", name: "Yaji Suya Platter", chef: "Chef Musa", price: 7400, rating: 4.8, minutes: 25, image: suyaImg, category: "meals" },
-  { id: "chapman", name: "Folak Chapman", chef: "House bar", price: 3200, rating: 4.9, minutes: 8, image: chapmanImg, tag: "Cold", category: "drinks" },
-  { id: "efo-riro", name: "Efo Riro & Semo", chef: "Chef Kemi", price: 8800, rating: 4.8, minutes: 34, image: swallowImg, category: "swallow" },
+  { id: "jollof", name: "Smoky Party Jollof", chef: "Folak Kitchen", price: 8500, rating: 4.9, minutes: 32, image: heroJollof, tag: "Chef's pick", category: "meals" },
+  { id: "egusi", name: "Egusi & Pounded Yam", chef: "Folak Kitchen", price: 9200, rating: 4.9, minutes: 38, image: egusiImg, tag: "Signature", category: "soups" },
+  { id: "suya", name: "Yaji Suya Platter", chef: "Folak Kitchen", price: 7400, rating: 4.8, minutes: 25, image: suyaImg, category: "meals" },
+  { id: "chapman", name: "Folak Chapman", chef: "Folak Kitchen", price: 3200, rating: 4.9, minutes: 8, image: chapmanImg, tag: "Cold", category: "drinks" },
+  { id: "efo-riro", name: "Efo Riro & Semo", chef: "Folak Kitchen", price: 8800, rating: 4.8, minutes: 34, image: swallowImg, category: "swallow" },
   { id: "small-chops", name: "Owambe Small Chops", chef: "Folak Kitchen", price: 12500, rating: 4.9, minutes: 45, image: cateringImg, tag: "Serves 6", category: "catering" },
 ];
 
