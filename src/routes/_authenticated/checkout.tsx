@@ -1,7 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { PageShell, PageHeader, Button, Badge, MEALS } from "@/components/folak/ui";
-import { Plus, Minus, Trash2, MapPin, Ticket, CreditCard, ShieldCheck, MessageSquare, ArrowRight } from "lucide-react";
+import { Plus, Minus, Trash2, MapPin, Ticket, CreditCard, ShieldCheck, MessageSquare, ArrowRight, Loader2 } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/checkout")({
   component: Checkout,
@@ -16,11 +18,57 @@ export const Route = createFileRoute("/_authenticated/checkout")({
 });
 
 function Checkout() {
+  const { user } = useAuth();
+  const nav = useNavigate();
   const [items, setItems] = useState(MEALS.slice(0, 3).map((m, i) => ({ ...m, qty: i === 0 ? 2 : 1 })));
-  const [pay, setPay] = useState("card");
+  const [pay, setPay] = useState<"card" | "transfer" | "wallet">("card");
+  const [note, setNote] = useState("");
+  const [placing, setPlacing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const delivery = 1500; const service = Math.round(subtotal * 0.03);
   const total = subtotal + delivery + service;
+
+  async function placeOrder() {
+    if (!user) return;
+    setPlacing(true); setError(null);
+    try {
+      const orderNumber = `FLK-${Date.now().toString().slice(-6)}`;
+      const { data: order, error: orderErr } = await supabase.from("orders").insert({
+        order_number: orderNumber,
+        user_id: user.id,
+        status: "pending",
+        payment_status: pay === "wallet" ? "paid" : "unpaid",
+        payment_method: pay,
+        subtotal_kobo: subtotal * 100,
+        delivery_fee_kobo: delivery * 100,
+        service_fee_kobo: service * 100,
+        discount_kobo: 0,
+        total_kobo: total * 100,
+        notes: note || null,
+        status_timeline: [{ status: "pending", at: new Date().toISOString() }],
+      }).select("id").single();
+      if (orderErr) throw orderErr;
+
+      const { error: itemsErr } = await supabase.from("order_items").insert(
+        items.map(it => ({
+          order_id: order.id,
+          name_snapshot: it.name,
+          image_snapshot: it.image,
+          unit_price_kobo: it.price * 100,
+          quantity: it.qty,
+          line_total_kobo: it.price * it.qty * 100,
+        }))
+      );
+      if (itemsErr) throw itemsErr;
+
+      nav({ to: "/tracking" });
+    } catch (e: any) {
+      setError(e?.message ?? "Could not place order");
+    } finally {
+      setPlacing(false);
+    }
+  }
 
   return (
     <PageShell>
