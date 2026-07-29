@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode, type ComponentType } from "react";
+import { useAuth } from "@/hooks/useAuth";
 import {
   Search, ShoppingBag, User, Home, Clock, Menu as MenuIcon, X, Bell, MapPin,
   Instagram, Twitter, Facebook, ArrowRight, Star, Plus, Heart, Sparkles,
@@ -162,6 +163,7 @@ const NAV_LINKS = [
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
+  const { user, signOut } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
     <>
@@ -189,10 +191,17 @@ export function SiteNav() {
               className="hidden size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:grid">
               <Heart className="size-4" />
             </Link>
-            <Link to="/profile" aria-label="Profile"
-              className="hidden size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:grid">
-              <User className="size-4" />
-            </Link>
+            {user ? (
+              <Link to="/profile" aria-label="Profile"
+                className="hidden size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:grid">
+                <User className="size-4" />
+              </Link>
+            ) : (
+              <Link to="/auth"
+                className="hidden md:inline-flex h-10 items-center rounded-full border border-border px-4 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary">
+                Sign in
+              </Link>
+            )}
             <Link to="/checkout"
               className="inline-flex h-11 items-center gap-2 rounded-full gradient-gold pl-4 pr-5 text-primary-foreground shadow-gold transition-transform hover:scale-[1.02]">
               <ShoppingBag className="size-4" />
@@ -229,6 +238,17 @@ export function SiteNav() {
                   {x.l}<ArrowRight className="size-4" />
                 </Link>
               ))}
+              {user ? (
+                <button onClick={() => { setOpen(false); signOut(); }}
+                  className="mt-2 flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm text-destructive transition-colors hover:bg-destructive/10">
+                  Sign out<ArrowRight className="size-4"/>
+                </button>
+              ) : (
+                <Link to="/auth" onClick={() => setOpen(false)}
+                  className="mt-2 flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary-soft">
+                  Sign in<ArrowRight className="size-4"/>
+                </Link>
+              )}
             </nav>
             <div className="border-t border-border p-5">
               <Button as="link" to="/menu" size="lg" icon={Sparkles} className="w-full">Order now</Button>

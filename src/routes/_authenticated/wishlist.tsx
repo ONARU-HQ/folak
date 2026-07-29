@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader, MealCard, MEALS, Button } from "@/components/folak/ui";
 import { Heart, ArrowRight } from "lucide-react";
 
-export const Route = createFileRoute("/wishlist")({
+export const Route = createFileRoute("/_authenticated/wishlist")({
   component: Wishlist,
   head: () => ({
     meta: [
