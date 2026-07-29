@@ -92,7 +92,7 @@ function Checkout() {
               </div>
               <label className="mt-4 block">
                 <div className="text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-2"><MessageSquare className="size-3.5"/> Delivery instructions</div>
-                <textarea rows={2} placeholder="Ring bell twice. Leave with security if I don't answer."
+                <textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ring bell twice. Leave with security if I don't answer."
                   className="mt-2 w-full resize-none rounded-2xl border border-border bg-card p-3 text-sm outline-none focus:border-primary"/>
               </label>
             </div>
@@ -136,7 +136,7 @@ function Checkout() {
                   { id: "transfer", l: "Transfer", d: "Bank / USSD" },
                   { id: "wallet", l: "Folak Wallet", d: "₦48,200" },
                 ].map(o => (
-                  <button key={o.id} onClick={()=>setPay(o.id)}
+                  <button key={o.id} onClick={()=>setPay(o.id as typeof pay)}
                     className={`flex flex-col items-start rounded-2xl border p-4 text-left transition-all ${pay===o.id ? "border-primary bg-primary-soft" : "border-border bg-card hover:border-primary"}`}>
                     <CreditCard className={`size-5 ${pay===o.id ? "text-primary" : "text-muted-foreground"}`}/>
                     <div className="mt-3 font-medium">{o.l}</div>
@@ -161,9 +161,10 @@ function Checkout() {
                   <dd className="font-display text-3xl tabular-nums">₦{total.toLocaleString()}</dd>
                 </div>
               </dl>
-              <Link to="/tracking">
-                <Button size="lg" className="mt-6 w-full" icon={ArrowRight}>Place order</Button>
-              </Link>
+              {error && <div className="mt-4 rounded-xl bg-destructive/10 px-3 py-2 text-xs text-destructive">{error}</div>}
+              <Button size="lg" className="mt-6 w-full" icon={placing ? Loader2 : ArrowRight} disabled={placing || items.length === 0} onClick={placeOrder}>
+                {placing ? "Placing order…" : "Place order"}
+              </Button>
               <div className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground">
                 <ShieldCheck className="size-3.5 text-success"/> Secured by Paystack · 256-bit TLS
               </div>
