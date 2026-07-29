@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { PageShell, PageHeader, Button, Badge, MEALS } from "@/components/folak/ui";
 import { Plus, Minus, Trash2, MapPin, Ticket, CreditCard, ShieldCheck, MessageSquare, ArrowRight, Loader2 } from "lucide-react";
 import { useState } from "react";
