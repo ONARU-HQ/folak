@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHeader, Button, Badge } from "@/components/folak/ui";
 import { MapPin, CreditCard, Bell, ShieldCheck, LogOut, Heart, Package, ChevronRight, Settings } from "lucide-react";
 
-export const Route = createFileRoute("/profile")({
+export const Route = createFileRoute("/_authenticated/profile")({
   component: Profile,
   head: () => ({
     meta: [

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader, Button, Badge, IMG } from "@/components/folak/ui";
 import { CheckCircle2, ChefHat, Package, Bike, Phone, MessageSquare } from "lucide-react";
 
-export const Route = createFileRoute("/tracking")({
+export const Route = createFileRoute("/_authenticated/tracking")({
   component: Tracking,
   head: () => ({
     meta: [

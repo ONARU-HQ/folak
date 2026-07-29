@@ -9,17 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WishlistRouteImport } from './routes/wishlist'
-import { Route as TrackingRouteImport } from './routes/tracking'
 import { Route as SwallowRouteImport } from './routes/swallow'
 import { Route as SoupsRouteImport } from './routes/soups'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as MenuRouteImport } from './routes/menu'
 import { Route as MealsRouteImport } from './routes/meals'
 import { Route as DrinksRouteImport } from './routes/drinks'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CateringRouteImport } from './routes/catering'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AboutRouteImport } from './routes/about'
@@ -38,18 +33,13 @@ import { Route as AppCheckoutRouteImport } from './routes/app.checkout'
 import { Route as AppCategoriesRouteImport } from './routes/app.categories'
 import { Route as AppCartRouteImport } from './routes/app.cart'
 import { Route as AppAddressesRouteImport } from './routes/app.addresses'
+import { Route as AuthenticatedWishlistRouteImport } from './routes/_authenticated/wishlist'
+import { Route as AuthenticatedTrackingRouteImport } from './routes/_authenticated/tracking'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
+import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
 import { Route as AppMealIdRouteImport } from './routes/app.meal.$id'
 
-const WishlistRoute = WishlistRouteImport.update({
-  id: '/wishlist',
-  path: '/wishlist',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TrackingRoute = TrackingRouteImport.update({
-  id: '/tracking',
-  path: '/tracking',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SwallowRoute = SwallowRouteImport.update({
   id: '/swallow',
   path: '/swallow',
@@ -58,16 +48,6 @@ const SwallowRoute = SwallowRouteImport.update({
 const SoupsRoute = SoupsRouteImport.update({
   id: '/soups',
   path: '/soups',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrdersRoute = OrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MenuRoute = MenuRouteImport.update({
@@ -88,11 +68,6 @@ const DrinksRoute = DrinksRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CateringRoute = CateringRouteImport.update({
@@ -185,6 +160,31 @@ const AppAddressesRoute = AppAddressesRouteImport.update({
   path: '/addresses',
   getParentRoute: () => AppRoute,
 } as any)
+const AuthenticatedWishlistRoute = AuthenticatedWishlistRouteImport.update({
+  id: '/_authenticated/wishlist',
+  path: '/wishlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedTrackingRoute = AuthenticatedTrackingRouteImport.update({
+  id: '/_authenticated/tracking',
+  path: '/tracking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/_authenticated/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
+  id: '/_authenticated/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCheckoutRoute = AuthenticatedCheckoutRouteImport.update({
+  id: '/_authenticated/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppMealIdRoute = AppMealIdRouteImport.update({
   id: '/meal/$id',
   path: '/meal/$id',
@@ -196,17 +196,17 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/app': typeof AppRouteWithChildren
   '/catering': typeof CateringRoute
-  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/drinks': typeof DrinksRoute
   '/meals': typeof MealsRoute
   '/menu': typeof MenuRoute
-  '/orders': typeof OrdersRoute
-  '/profile': typeof ProfileRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
-  '/tracking': typeof TrackingRoute
-  '/wishlist': typeof WishlistRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
+  '/orders': typeof AuthenticatedOrdersRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/tracking': typeof AuthenticatedTrackingRoute
+  '/wishlist': typeof AuthenticatedWishlistRoute
   '/app/addresses': typeof AppAddressesRoute
   '/app/cart': typeof AppCartRoute
   '/app/categories': typeof AppCategoriesRoute
@@ -227,17 +227,17 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/catering': typeof CateringRoute
-  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/drinks': typeof DrinksRoute
   '/meals': typeof MealsRoute
   '/menu': typeof MenuRoute
-  '/orders': typeof OrdersRoute
-  '/profile': typeof ProfileRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
-  '/tracking': typeof TrackingRoute
-  '/wishlist': typeof WishlistRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
+  '/orders': typeof AuthenticatedOrdersRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/tracking': typeof AuthenticatedTrackingRoute
+  '/wishlist': typeof AuthenticatedWishlistRoute
   '/app/addresses': typeof AppAddressesRoute
   '/app/cart': typeof AppCartRoute
   '/app/categories': typeof AppCategoriesRoute
@@ -260,17 +260,17 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/app': typeof AppRouteWithChildren
   '/catering': typeof CateringRoute
-  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/drinks': typeof DrinksRoute
   '/meals': typeof MealsRoute
   '/menu': typeof MenuRoute
-  '/orders': typeof OrdersRoute
-  '/profile': typeof ProfileRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
-  '/tracking': typeof TrackingRoute
-  '/wishlist': typeof WishlistRoute
+  '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
+  '/_authenticated/orders': typeof AuthenticatedOrdersRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/tracking': typeof AuthenticatedTrackingRoute
+  '/_authenticated/wishlist': typeof AuthenticatedWishlistRoute
   '/app/addresses': typeof AppAddressesRoute
   '/app/cart': typeof AppCartRoute
   '/app/categories': typeof AppCategoriesRoute
@@ -294,15 +294,15 @@ export interface FileRouteTypes {
     | '/about'
     | '/app'
     | '/catering'
-    | '/checkout'
     | '/contact'
     | '/drinks'
     | '/meals'
     | '/menu'
-    | '/orders'
-    | '/profile'
     | '/soups'
     | '/swallow'
+    | '/checkout'
+    | '/orders'
+    | '/profile'
     | '/tracking'
     | '/wishlist'
     | '/app/addresses'
@@ -325,15 +325,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/catering'
-    | '/checkout'
     | '/contact'
     | '/drinks'
     | '/meals'
     | '/menu'
-    | '/orders'
-    | '/profile'
     | '/soups'
     | '/swallow'
+    | '/checkout'
+    | '/orders'
+    | '/profile'
     | '/tracking'
     | '/wishlist'
     | '/app/addresses'
@@ -357,17 +357,17 @@ export interface FileRouteTypes {
     | '/about'
     | '/app'
     | '/catering'
-    | '/checkout'
     | '/contact'
     | '/drinks'
     | '/meals'
     | '/menu'
-    | '/orders'
-    | '/profile'
     | '/soups'
     | '/swallow'
-    | '/tracking'
-    | '/wishlist'
+    | '/_authenticated/checkout'
+    | '/_authenticated/orders'
+    | '/_authenticated/profile'
+    | '/_authenticated/tracking'
+    | '/_authenticated/wishlist'
     | '/app/addresses'
     | '/app/cart'
     | '/app/categories'
@@ -390,35 +390,21 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AppRoute: typeof AppRouteWithChildren
   CateringRoute: typeof CateringRoute
-  CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   DrinksRoute: typeof DrinksRoute
   MealsRoute: typeof MealsRoute
   MenuRoute: typeof MenuRoute
-  OrdersRoute: typeof OrdersRoute
-  ProfileRoute: typeof ProfileRoute
   SoupsRoute: typeof SoupsRoute
   SwallowRoute: typeof SwallowRoute
-  TrackingRoute: typeof TrackingRoute
-  WishlistRoute: typeof WishlistRoute
+  AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
+  AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedTrackingRoute: typeof AuthenticatedTrackingRoute
+  AuthenticatedWishlistRoute: typeof AuthenticatedWishlistRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/wishlist': {
-      id: '/wishlist'
-      path: '/wishlist'
-      fullPath: '/wishlist'
-      preLoaderRoute: typeof WishlistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tracking': {
-      id: '/tracking'
-      path: '/tracking'
-      fullPath: '/tracking'
-      preLoaderRoute: typeof TrackingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/swallow': {
       id: '/swallow'
       path: '/swallow'
@@ -431,20 +417,6 @@ declare module '@tanstack/react-router' {
       path: '/soups'
       fullPath: '/soups'
       preLoaderRoute: typeof SoupsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orders': {
-      id: '/orders'
-      path: '/orders'
-      fullPath: '/orders'
-      preLoaderRoute: typeof OrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/menu': {
@@ -473,13 +445,6 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/catering': {
@@ -608,6 +573,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAddressesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_authenticated/wishlist': {
+      id: '/_authenticated/wishlist'
+      path: '/wishlist'
+      fullPath: '/wishlist'
+      preLoaderRoute: typeof AuthenticatedWishlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/tracking': {
+      id: '/_authenticated/tracking'
+      path: '/tracking'
+      fullPath: '/tracking'
+      preLoaderRoute: typeof AuthenticatedTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/orders': {
+      id: '/_authenticated/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof AuthenticatedOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/checkout': {
+      id: '/_authenticated/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof AuthenticatedCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app/meal/$id': {
       id: '/app/meal/$id'
       path: '/meal/$id'
@@ -661,28 +661,18 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AppRoute: AppRouteWithChildren,
   CateringRoute: CateringRoute,
-  CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   DrinksRoute: DrinksRoute,
   MealsRoute: MealsRoute,
   MenuRoute: MenuRoute,
-  OrdersRoute: OrdersRoute,
-  ProfileRoute: ProfileRoute,
   SoupsRoute: SoupsRoute,
   SwallowRoute: SwallowRoute,
-  TrackingRoute: TrackingRoute,
-  WishlistRoute: WishlistRoute,
+  AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
+  AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedTrackingRoute: AuthenticatedTrackingRoute,
+  AuthenticatedWishlistRoute: AuthenticatedWishlistRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

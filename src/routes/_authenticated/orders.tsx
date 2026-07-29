@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHeader, Badge, Button, IMG } from "@/components/folak/ui";
 import { RotateCcw, Star, ArrowRight } from "lucide-react";
 
-export const Route = createFileRoute("/orders")({
+export const Route = createFileRoute("/_authenticated/orders")({
   component: Orders,
   head: () => ({
     meta: [

@@ -3,7 +3,7 @@ import { PageShell, PageHeader, Button, Badge, MEALS } from "@/components/folak/
 import { Plus, Minus, Trash2, MapPin, Ticket, CreditCard, ShieldCheck, MessageSquare, ArrowRight } from "lucide-react";
 import { useState } from "react";
 
-export const Route = createFileRoute("/checkout")({
+export const Route = createFileRoute("/_authenticated/checkout")({
   component: Checkout,
   head: () => ({
     meta: [
