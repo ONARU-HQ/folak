@@ -42,6 +42,7 @@ import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedOfficePlansRouteImport } from './routes/_authenticated/office-plans'
 import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
+import { Route as AuthenticatedCateringStatusRouteImport } from './routes/_authenticated/catering-status'
 import { Route as AppMealIdRouteImport } from './routes/app.meal.$id'
 
 const SwallowRoute = SwallowRouteImport.update({
@@ -209,6 +210,12 @@ const AuthenticatedCheckoutRoute = AuthenticatedCheckoutRouteImport.update({
   path: '/checkout',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCateringStatusRoute =
+  AuthenticatedCateringStatusRouteImport.update({
+    id: '/catering-status',
+    path: '/catering-status',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AppMealIdRoute = AppMealIdRouteImport.update({
   id: '/meal/$id',
   path: '/meal/$id',
@@ -228,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/office': typeof OfficeRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
+  '/catering-status': typeof AuthenticatedCateringStatusRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
   '/office-plans': typeof AuthenticatedOfficePlansRoute
   '/orders': typeof AuthenticatedOrdersRoute
@@ -262,6 +270,7 @@ export interface FileRoutesByTo {
   '/office': typeof OfficeRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
+  '/catering-status': typeof AuthenticatedCateringStatusRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
   '/office-plans': typeof AuthenticatedOfficePlansRoute
   '/orders': typeof AuthenticatedOrdersRoute
@@ -299,6 +308,7 @@ export interface FileRoutesById {
   '/office': typeof OfficeRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
+  '/_authenticated/catering-status': typeof AuthenticatedCateringStatusRoute
   '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
   '/_authenticated/office-plans': typeof AuthenticatedOfficePlansRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
@@ -336,6 +346,7 @@ export interface FileRouteTypes {
     | '/office'
     | '/soups'
     | '/swallow'
+    | '/catering-status'
     | '/checkout'
     | '/office-plans'
     | '/orders'
@@ -370,6 +381,7 @@ export interface FileRouteTypes {
     | '/office'
     | '/soups'
     | '/swallow'
+    | '/catering-status'
     | '/checkout'
     | '/office-plans'
     | '/orders'
@@ -406,6 +418,7 @@ export interface FileRouteTypes {
     | '/office'
     | '/soups'
     | '/swallow'
+    | '/_authenticated/catering-status'
     | '/_authenticated/checkout'
     | '/_authenticated/office-plans'
     | '/_authenticated/orders'
@@ -678,6 +691,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCheckoutRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/catering-status': {
+      id: '/_authenticated/catering-status'
+      path: '/catering-status'
+      fullPath: '/catering-status'
+      preLoaderRoute: typeof AuthenticatedCateringStatusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/app/meal/$id': {
       id: '/app/meal/$id'
       path: '/meal/$id'
@@ -689,6 +709,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCateringStatusRoute: typeof AuthenticatedCateringStatusRoute
   AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
   AuthenticatedOfficePlansRoute: typeof AuthenticatedOfficePlansRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
@@ -698,6 +719,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCateringStatusRoute: AuthenticatedCateringStatusRoute,
   AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
   AuthenticatedOfficePlansRoute: AuthenticatedOfficePlansRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,

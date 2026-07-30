@@ -1,7 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { PageShell, PageHeader, Button, Badge, SectionTitle, IMG } from "@/components/folak/ui";
-import { Users, Calendar, MapPin, ArrowRight, ShieldCheck, Star } from "lucide-react";
+import { Users, Calendar, MapPin, ArrowRight, ShieldCheck, Star, Check } from "lucide-react";
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/catering")({
   component: Catering,
