@@ -21,8 +21,8 @@ export const Route = createFileRoute("/office")({
   }),
 });
 
-const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat"] as const;
-const DAY_LABEL: Record<string, string> = { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat" };
+const DAYS = [1, 2, 3, 4, 5, 6] as const;
+const DAY_LABEL: Record<number, string> = { 1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat" };
 const PLANS = [
   { id: "daily", name: "Daily", blurb: "Pay as you go, per delivery day.", perHead: 4500 },
   { id: "weekly", name: "Weekly", blurb: "Billed every Friday. 5% off.", perHead: 4275 },
@@ -42,7 +42,7 @@ function OfficeLunch() {
   const [email, setEmail] = useState("");
   const [employees, setEmployees] = useState(25);
   const [plan, setPlan] = useState<(typeof PLANS)[number]["id"]>("monthly");
-  const [days, setDays] = useState<string[]>(["mon", "tue", "wed", "thu", "fri"]);
+  const [days, setDays] = useState<number[]>([1, 2, 3, 4, 5]);
   const [time, setTime] = useState("12:30");
   const [rotation, setRotation] = useState<string[]>(ROTATION.slice(0, 5));
   const [busy, setBusy] = useState(false);
