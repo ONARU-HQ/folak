@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SwallowRouteImport } from './routes/swallow'
 import { Route as SoupsRouteImport } from './routes/soups'
+import { Route as OfficeRouteImport } from './routes/office'
 import { Route as MenuRouteImport } from './routes/menu'
 import { Route as MealsRouteImport } from './routes/meals'
 import { Route as DrinksRouteImport } from './routes/drinks'
@@ -39,7 +40,9 @@ import { Route as AuthenticatedWishlistRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedTrackingRouteImport } from './routes/_authenticated/tracking'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
+import { Route as AuthenticatedOfficePlansRouteImport } from './routes/_authenticated/office-plans'
 import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
+import { Route as AuthenticatedCateringStatusRouteImport } from './routes/_authenticated/catering-status'
 import { Route as AppMealIdRouteImport } from './routes/app.meal.$id'
 
 const SwallowRoute = SwallowRouteImport.update({
@@ -50,6 +53,11 @@ const SwallowRoute = SwallowRouteImport.update({
 const SoupsRoute = SoupsRouteImport.update({
   id: '/soups',
   path: '/soups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeRoute = OfficeRouteImport.update({
+  id: '/office',
+  path: '/office',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MenuRoute = MenuRouteImport.update({
@@ -191,11 +199,23 @@ const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
   path: '/orders',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedOfficePlansRoute =
+  AuthenticatedOfficePlansRouteImport.update({
+    id: '/office-plans',
+    path: '/office-plans',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCheckoutRoute = AuthenticatedCheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCateringStatusRoute =
+  AuthenticatedCateringStatusRouteImport.update({
+    id: '/catering-status',
+    path: '/catering-status',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AppMealIdRoute = AppMealIdRouteImport.update({
   id: '/meal/$id',
   path: '/meal/$id',
@@ -212,9 +232,12 @@ export interface FileRoutesByFullPath {
   '/drinks': typeof DrinksRoute
   '/meals': typeof MealsRoute
   '/menu': typeof MenuRoute
+  '/office': typeof OfficeRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
+  '/catering-status': typeof AuthenticatedCateringStatusRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
+  '/office-plans': typeof AuthenticatedOfficePlansRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/tracking': typeof AuthenticatedTrackingRoute
@@ -244,9 +267,12 @@ export interface FileRoutesByTo {
   '/drinks': typeof DrinksRoute
   '/meals': typeof MealsRoute
   '/menu': typeof MenuRoute
+  '/office': typeof OfficeRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
+  '/catering-status': typeof AuthenticatedCateringStatusRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
+  '/office-plans': typeof AuthenticatedOfficePlansRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/tracking': typeof AuthenticatedTrackingRoute
@@ -279,9 +305,12 @@ export interface FileRoutesById {
   '/drinks': typeof DrinksRoute
   '/meals': typeof MealsRoute
   '/menu': typeof MenuRoute
+  '/office': typeof OfficeRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
+  '/_authenticated/catering-status': typeof AuthenticatedCateringStatusRoute
   '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
+  '/_authenticated/office-plans': typeof AuthenticatedOfficePlansRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/tracking': typeof AuthenticatedTrackingRoute
@@ -314,9 +343,12 @@ export interface FileRouteTypes {
     | '/drinks'
     | '/meals'
     | '/menu'
+    | '/office'
     | '/soups'
     | '/swallow'
+    | '/catering-status'
     | '/checkout'
+    | '/office-plans'
     | '/orders'
     | '/profile'
     | '/tracking'
@@ -346,9 +378,12 @@ export interface FileRouteTypes {
     | '/drinks'
     | '/meals'
     | '/menu'
+    | '/office'
     | '/soups'
     | '/swallow'
+    | '/catering-status'
     | '/checkout'
+    | '/office-plans'
     | '/orders'
     | '/profile'
     | '/tracking'
@@ -380,9 +415,12 @@ export interface FileRouteTypes {
     | '/drinks'
     | '/meals'
     | '/menu'
+    | '/office'
     | '/soups'
     | '/swallow'
+    | '/_authenticated/catering-status'
     | '/_authenticated/checkout'
+    | '/_authenticated/office-plans'
     | '/_authenticated/orders'
     | '/_authenticated/profile'
     | '/_authenticated/tracking'
@@ -415,6 +453,7 @@ export interface RootRouteChildren {
   DrinksRoute: typeof DrinksRoute
   MealsRoute: typeof MealsRoute
   MenuRoute: typeof MenuRoute
+  OfficeRoute: typeof OfficeRoute
   SoupsRoute: typeof SoupsRoute
   SwallowRoute: typeof SwallowRoute
 }
@@ -433,6 +472,13 @@ declare module '@tanstack/react-router' {
       path: '/soups'
       fullPath: '/soups'
       preLoaderRoute: typeof SoupsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office': {
+      id: '/office'
+      path: '/office'
+      fullPath: '/office'
+      preLoaderRoute: typeof OfficeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/menu': {
@@ -631,11 +677,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOrdersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/office-plans': {
+      id: '/_authenticated/office-plans'
+      path: '/office-plans'
+      fullPath: '/office-plans'
+      preLoaderRoute: typeof AuthenticatedOfficePlansRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/checkout': {
       id: '/_authenticated/checkout'
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof AuthenticatedCheckoutRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/catering-status': {
+      id: '/_authenticated/catering-status'
+      path: '/catering-status'
+      fullPath: '/catering-status'
+      preLoaderRoute: typeof AuthenticatedCateringStatusRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/app/meal/$id': {
@@ -649,7 +709,9 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCateringStatusRoute: typeof AuthenticatedCateringStatusRoute
   AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
+  AuthenticatedOfficePlansRoute: typeof AuthenticatedOfficePlansRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedTrackingRoute: typeof AuthenticatedTrackingRoute
@@ -657,7 +719,9 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCateringStatusRoute: AuthenticatedCateringStatusRoute,
   AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
+  AuthenticatedOfficePlansRoute: AuthenticatedOfficePlansRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedTrackingRoute: AuthenticatedTrackingRoute,
@@ -716,6 +780,7 @@ const rootRouteChildren: RootRouteChildren = {
   DrinksRoute: DrinksRoute,
   MealsRoute: MealsRoute,
   MenuRoute: MenuRoute,
+  OfficeRoute: OfficeRoute,
   SoupsRoute: SoupsRoute,
   SwallowRoute: SwallowRoute,
 }
