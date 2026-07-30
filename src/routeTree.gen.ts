@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SwallowRouteImport } from './routes/swallow'
 import { Route as SoupsRouteImport } from './routes/soups'
+import { Route as OfficeRouteImport } from './routes/office'
 import { Route as MenuRouteImport } from './routes/menu'
 import { Route as MealsRouteImport } from './routes/meals'
 import { Route as DrinksRouteImport } from './routes/drinks'
@@ -50,6 +51,11 @@ const SwallowRoute = SwallowRouteImport.update({
 const SoupsRoute = SoupsRouteImport.update({
   id: '/soups',
   path: '/soups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeRoute = OfficeRouteImport.update({
+  id: '/office',
+  path: '/office',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MenuRoute = MenuRouteImport.update({
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/drinks': typeof DrinksRoute
   '/meals': typeof MealsRoute
   '/menu': typeof MenuRoute
+  '/office': typeof OfficeRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
@@ -244,6 +251,7 @@ export interface FileRoutesByTo {
   '/drinks': typeof DrinksRoute
   '/meals': typeof MealsRoute
   '/menu': typeof MenuRoute
+  '/office': typeof OfficeRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
@@ -279,6 +287,7 @@ export interface FileRoutesById {
   '/drinks': typeof DrinksRoute
   '/meals': typeof MealsRoute
   '/menu': typeof MenuRoute
+  '/office': typeof OfficeRoute
   '/soups': typeof SoupsRoute
   '/swallow': typeof SwallowRoute
   '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
@@ -314,6 +323,7 @@ export interface FileRouteTypes {
     | '/drinks'
     | '/meals'
     | '/menu'
+    | '/office'
     | '/soups'
     | '/swallow'
     | '/checkout'
@@ -346,6 +356,7 @@ export interface FileRouteTypes {
     | '/drinks'
     | '/meals'
     | '/menu'
+    | '/office'
     | '/soups'
     | '/swallow'
     | '/checkout'
@@ -380,6 +391,7 @@ export interface FileRouteTypes {
     | '/drinks'
     | '/meals'
     | '/menu'
+    | '/office'
     | '/soups'
     | '/swallow'
     | '/_authenticated/checkout'
@@ -415,6 +427,7 @@ export interface RootRouteChildren {
   DrinksRoute: typeof DrinksRoute
   MealsRoute: typeof MealsRoute
   MenuRoute: typeof MenuRoute
+  OfficeRoute: typeof OfficeRoute
   SoupsRoute: typeof SoupsRoute
   SwallowRoute: typeof SwallowRoute
 }
@@ -433,6 +446,13 @@ declare module '@tanstack/react-router' {
       path: '/soups'
       fullPath: '/soups'
       preLoaderRoute: typeof SoupsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office': {
+      id: '/office'
+      path: '/office'
+      fullPath: '/office'
+      preLoaderRoute: typeof OfficeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/menu': {
@@ -716,6 +736,7 @@ const rootRouteChildren: RootRouteChildren = {
   DrinksRoute: DrinksRoute,
   MealsRoute: MealsRoute,
   MenuRoute: MenuRoute,
+  OfficeRoute: OfficeRoute,
   SoupsRoute: SoupsRoute,
   SwallowRoute: SwallowRoute,
 }
