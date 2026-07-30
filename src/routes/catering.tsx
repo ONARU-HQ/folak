@@ -213,3 +213,22 @@ function Catering() {
     </PageShell>
   );
 }
+
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={active}
+      className={`h-10 rounded-2xl px-4 text-sm font-medium transition-all ${active ? "gradient-gold text-primary-foreground shadow-gold" : "border border-border text-muted-foreground hover:border-primary hover:text-primary"}`}>
+      {children}
+    </button>
+  );
+}
+
+function Field({ label, value, onChange, ...rest }: any) {
+  return (
+    <label className="block">
+      <span className="text-xs uppercase tracking-widest text-muted-foreground">{label}</span>
+      <input {...rest} value={value} onChange={(e) => onChange(e.target.value)}
+        className="mt-2 h-12 w-full rounded-2xl border border-border bg-card px-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary" />
+    </label>
+  );
+}
