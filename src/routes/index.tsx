@@ -199,7 +199,9 @@ function HomePage() {
             className="size-full object-cover"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-linear-to-b from-warm-black/80 via-warm-black/55 to-warm-black/85" />
+          <div className="absolute inset-0 bg-warm-black/45" />
+          <div className="absolute inset-0 bg-linear-to-r from-warm-black/95 via-warm-black/70 to-warm-black/25" />
+          <div className="absolute inset-0 bg-linear-to-t from-warm-black via-warm-black/25 to-warm-black/70" />
         </div>
 
         <div className="relative mx-auto flex min-h-[86svh] max-w-7xl flex-col justify-center px-6 py-24 text-cream md:px-8 md:py-32">
