@@ -324,7 +324,7 @@ export function SiteFooter() {
               <div className="text-xs uppercase tracking-widest text-cream/50">{col.t}</div>
               <ul className="mt-4 space-y-3 text-sm">
                 {col.links.map(([to, label]) => (
-                  <li key={to}><Link to={to} className="text-cream/80 transition-colors hover:text-primary">{label}</Link></li>
+                  <li key={label}><Link to={to} className="text-cream/80 transition-colors hover:text-primary">{label}</Link></li>
                 ))}
               </ul>
             </div>
