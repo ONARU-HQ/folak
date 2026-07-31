@@ -1,352 +1,596 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PageShell, Button, Badge, SectionTitle, IMG } from "@/components/folak/ui";
 import {
-  PageShell, Button, Badge, SectionTitle, MealCard, MEALS, IMG,
-  ArrowRight, Sparkles, Star, Clock,
-} from "@/components/folak/ui";
-import {
-  ChefHat, Package, Bike, ShieldCheck, Apple, Smartphone, Plus, Minus,
-  Utensils, Leaf, Flame, MapPin,
+  ArrowRight, Salad, Briefcase, PartyPopper, Croissant, Package, Wine, Gift, Truck,
+  Star, Sparkles, ShieldCheck, Clock, Leaf, Users, HeartHandshake, BadgeCheck,
+  MousePointerClick, ChefHat, CalendarDays, CheckCircle2, Quote, Plus, ChevronRight,
 } from "lucide-react";
-import { useState } from "react";
+
+import bowlImg from "@/assets/bowl-signature.jpg";
+import corporateImg from "@/assets/corporate-lunch.jpg";
+import weddingImg from "@/assets/wedding-catering.jpg";
+import breakfastImg from "@/assets/breakfast-box.jpg";
+import privateImg from "@/assets/private-dining.jpg";
+import giftImg from "@/assets/gift-box.jpg";
+import lunchBoxImg from "@/assets/lunch-boxes.jpg";
+import dessertImg from "@/assets/dessert-table.jpg";
 
 export const Route = createFileRoute("/")({
-  component: Landing,
+  component: HomePage,
   head: () => ({
     meta: [
-      { title: "Folak — Premium Nigerian Homemade Food, Delivered Warm" },
-      { name: "description", content: "Small-batch Nigerian meals from verified home chefs. Jollof, egusi, suya, swallow — delivered warm across Lagos." },
-      { property: "og:title", content: "Folak — Premium Nigerian Homemade Food" },
-      { property: "og:description", content: "Small-batch Nigerian meals delivered warm across Lagos." },
-    ],
-    links: [
-      { rel: "preload", as: "image", href: IMG.hero, fetchpriority: "high" },
+      { title: "Folak — Premium Catering, Healthy Bowls & Corporate Meals" },
+      {
+        name: "description",
+        content:
+          "Folak delivers premium catering, healthy bowls and corporate meals — executive lunches, weddings, private dining and scheduled meal plans across Lagos.",
+      },
+      { property: "og:title", content: "Folak — Premium Catering, Healthy Bowls & Corporate Meals" },
+      {
+        property: "og:description",
+        content: "Executive boardroom lunches, weddings, healthy bowls and scheduled meal plans, beautifully served.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
 
-function Landing() {
+/* ---------- Scroll reveal ---------- */
+
+function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <PageShell>
-      <Hero />
-      <FeaturedMeals />
-      <TodaysMenu />
-      <HowItWorks />
-      <Testimonials />
-      <CorporateCatering />
-      <DownloadApp />
-      <FAQ />
-    </PageShell>
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+      } ${className}`}
+    >
+      {children}
+    </div>
   );
 }
 
-/* ---------------- HERO ---------------- */
-function Hero() {
+function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const dur = 1400;
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - start) / dur);
+        setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to]);
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 gradient-warm" />
-      <div className="absolute -right-40 -top-40 size-[600px] rounded-full bg-primary/20 blur-3xl" />
-      <div className="absolute -left-40 bottom-0 size-[500px] rounded-full bg-gold/25 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pt-14 pb-16 md:px-8 md:pt-24 md:pb-28 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
-        <div className="animate-fade-up">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-            <span className="size-1.5 rounded-full bg-primary pulse-ring" /> Serving Lagos · today's kitchen open
+    <span ref={ref} className="tabular-nums">
+      {n.toLocaleString()}
+      {suffix}
+    </span>
+  );
+}
+
+/* ---------- Data ---------- */
+
+const OFFERINGS = [
+  { icon: Salad, title: "Signature Bowls", copy: "Fresh, healthy, beautifully crafted bowls made daily.", img: bowlImg, to: "/meals", cta: "Browse bowls" },
+  { icon: Briefcase, title: "Corporate Meals", copy: "Daily office lunches, executive meetings, conferences and team catering.", img: corporateImg, to: "/office", cta: "Feed your team" },
+  { icon: PartyPopper, title: "Event Catering", copy: "Luxury catering for weddings, birthdays, dinners, launches and celebrations.", img: weddingImg, to: "/catering", cta: "Book catering" },
+  { icon: Croissant, title: "Breakfast Packages", copy: "Premium breakfast boxes, pastries, coffee and executive morning catering.", img: breakfastImg, to: "/menu", cta: "View packages" },
+  { icon: Package, title: "Lunch Boxes", copy: "Individually packaged premium meals, perfect for teams and events.", img: lunchBoxImg, to: "/office", cta: "Order boxes" },
+  { icon: Wine, title: "Private Dining", copy: "Curated menus and elevated dining experiences, chef-led from start to finish.", img: privateImg, to: "/catering", cta: "Enquire" },
+  { icon: Gift, title: "Gift Boxes", copy: "Beautifully packaged gourmet food gifts for clients and loved ones.", img: giftImg, to: "/menu", cta: "Send a gift" },
+  { icon: Truck, title: "Scheduled Delivery", copy: "Daily and weekly meal plans delivered fresh to homes and offices.", img: IMG.hero, to: "/office", cta: "Start a plan" },
+] as const;
+
+type Diet = "Vegetarian" | "Vegan" | "High Protein" | "Gluten Free";
+interface Dish {
+  id: string; name: string; desc: string; price: number; img: string; cat: string; diets: Diet[];
+}
+
+const DISHES: Dish[] = [
+  { id: "d1", name: "Green Harvest Bowl", desc: "Quinoa, avocado, charred broccoli, herb yoghurt.", price: 9500, img: bowlImg, cat: "Bowls", diets: ["Vegetarian", "Gluten Free"] },
+  { id: "d2", name: "Grilled Chicken Power Bowl", desc: "Chargrilled chicken, sweet potato, greens, tahini.", price: 11500, img: bowlImg, cat: "Bowls", diets: ["High Protein", "Gluten Free"] },
+  { id: "d3", name: "Executive Breakfast Box", desc: "Butter croissant, seasonal fruit, granola, coffee.", price: 8200, img: breakfastImg, cat: "Breakfast", diets: ["Vegetarian"] },
+  { id: "d4", name: "Morning Pastry Platter", desc: "Assorted viennoiserie for the whole meeting room.", price: 24000, img: breakfastImg, cat: "Breakfast", diets: ["Vegetarian"] },
+  { id: "d5", name: "Signature Jollof Lunch Box", desc: "Smoky party jollof, grilled protein, plantain, slaw.", price: 10500, img: IMG.hero, cat: "Lunch", diets: ["High Protein"] },
+  { id: "d6", name: "Nourish Lunch Box", desc: "Herb salmon, cauliflower rice, garden salad.", price: 13500, img: lunchBoxImg, cat: "Lunch", diets: ["High Protein", "Gluten Free"] },
+  { id: "d7", name: "Chef's Dinner Plate", desc: "Seared beef fillet, jus, seasonal accompaniments.", price: 18500, img: privateImg, cat: "Dinner", diets: ["High Protein"] },
+  { id: "d8", name: "Egusi & Pounded Yam", desc: "Slow-simmered egusi with assorted protein.", price: 9200, img: IMG.egusi, cat: "Dinner", diets: ["High Protein", "Gluten Free"] },
+  { id: "d9", name: "Yaji Suya Platter", desc: "Spiced grilled beef, onions, fresh yaji dust.", price: 14500, img: IMG.suya, cat: "Platters", diets: ["High Protein", "Gluten Free"] },
+  { id: "d10", name: "Celebration Canapé Platter", desc: "Chef-curated bites for elegant receptions.", price: 42000, img: weddingImg, cat: "Platters", diets: [] },
+  { id: "d11", name: "Petit Four Dessert Table", desc: "Mini cakes, tarts and macarons on gold stands.", price: 38000, img: dessertImg, cat: "Desserts", diets: ["Vegetarian"] },
+  { id: "d12", name: "Gourmet Gift Box", desc: "Artisan treats, tea and caramelised nuts.", price: 26000, img: giftImg, cat: "Desserts", diets: ["Vegetarian"] },
+  { id: "d13", name: "Folak Chapman", desc: "House blend citrus punch, served chilled.", price: 3200, img: IMG.chapman, cat: "Drinks", diets: ["Vegan", "Gluten Free"] },
+  { id: "d14", name: "Cold Pressed Zobo", desc: "Hibiscus, ginger, pineapple — no added sugar.", price: 3000, img: IMG.chapman, cat: "Drinks", diets: ["Vegan", "Gluten Free"] },
+];
+
+const CATS = ["Bowls", "Breakfast", "Lunch", "Dinner", "Platters", "Desserts", "Drinks"] as const;
+
+const WHY = [
+  { icon: Leaf, t: "Premium ingredients", c: "Sourced fresh each morning, never frozen shortcuts." },
+  { icon: Clock, t: "Reliable delivery", c: "On-time, temperature-controlled, every single service." },
+  { icon: Sparkles, t: "Beautiful presentation", c: "Plating and packaging designed to impress a room." },
+  { icon: Briefcase, t: "Custom corporate packages", c: "Built around your headcount, budget and calendar." },
+  { icon: Salad, t: "Healthy options", c: "Balanced macros, vegan and gluten-free across the menu." },
+  { icon: Users, t: "Large event capacity", c: "From 10 desks to 800 guests without dropping standards." },
+  { icon: HeartHandshake, t: "Professional hospitality", c: "Trained service team, uniformed and unobtrusive." },
+  { icon: BadgeCheck, t: "Consistent quality", c: "One kitchen, one standard, documented recipes." },
+  { icon: MousePointerClick, t: "Easy online ordering", c: "Order, schedule and pay in under two minutes." },
+];
+
+const SHOWCASE = [
+  { img: corporateImg, eyebrow: "Corporate catering", title: "Boardrooms that run on better food", copy: "Executive meetings, conferences, office lunches, seminars and training sessions — packaged, labelled and delivered on schedule.", to: "/office", cta: "Explore office lunch" },
+  { img: weddingImg, eyebrow: "Weddings & celebrations", title: "Luxury catering, elegantly presented", copy: "Canapés, live stations and plated service styled to your palette, with a hospitality team that keeps the room flowing.", to: "/catering", cta: "Book your date" },
+  { img: bowlImg, eyebrow: "Healthy bowls", title: "Fresh ingredients, balanced by design", copy: "Customisable grains, proteins and dressings built with a nutritionist so daily eating stays effortless.", to: "/meals", cta: "Build a bowl" },
+  { img: privateImg, eyebrow: "Private events", title: "Chef-curated, intimately served", copy: "Multi-course menus for exclusive gatherings, with wine pairing and full setup handled end to end.", to: "/catering", cta: "Request a menu" },
+];
+
+const STEPS = [
+  { icon: MousePointerClick, t: "Browse the menu", c: "Bowls, boxes, platters and catering packages." },
+  { icon: ChefHat, t: "Choose your meals", c: "Customise portions, proteins and dietary needs." },
+  { icon: CalendarDays, t: "Pick your date", c: "Delivery slot or full catering service window." },
+  { icon: CheckCircle2, t: "Confirm your order", c: "Secure checkout, invoices for corporate accounts." },
+  { icon: Truck, t: "Relax, we deliver", c: "Prepared, presented and served beautifully." },
+];
+
+const TESTIMONIALS = [
+  { n: "Adaeze Okonkwo", r: "Head of People, Fintech", q: "We feed 120 people daily. In eight months Folak has never been late, and the team actually looks forward to lunch.", i: corporateImg },
+  { n: "Tunde & Ife", r: "Wedding couple", q: "Our guests are still talking about the canapés. The presentation looked like a magazine spread.", i: weddingImg },
+  { n: "Zainab Bello", r: "Event planner", q: "The easiest catering partner I work with. Clear quotes, calm service team, immaculate stations.", i: dessertImg },
+  { n: "Chidi Nwosu", r: "Managing Partner", q: "Client lunches used to be a scramble. Now it's one order and the boardroom looks premium.", i: privateImg },
+  { n: "The Adeyemi family", r: "Weekly meal plan", q: "Sunday soup bowls and weekday boxes. Real food, restaurant quality, zero effort.", i: lunchBoxImg },
+];
+
+const GALLERY = [
+  { i: bowlImg, l: "Signature bowls" },
+  { i: corporateImg, l: "Corporate lunch setups" },
+  { i: weddingImg, l: "Wedding catering" },
+  { i: breakfastImg, l: "Breakfast spreads" },
+  { i: dessertImg, l: "Dessert tables" },
+  { i: IMG.chapman, l: "Beverage stations" },
+  { i: IMG.suya, l: "Behind the scenes" },
+  { i: lunchBoxImg, l: "Delivery experience" },
+];
+
+/* ---------- Page ---------- */
+
+function HomePage() {
+  const [cat, setCat] = useState<(typeof CATS)[number]>("Bowls");
+  const dishes = DISHES.filter((d) => d.cat === cat);
+
+  return (
+    <PageShell>
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={IMG.hero}
+            alt="Chef plating a premium Folak dish"
+            className="size-full object-cover"
+            fetchPriority="high"
+          />
+          <div className="absolute inset-0 bg-warm-black/45" />
+          <div className="absolute inset-0 bg-linear-to-r from-warm-black/95 via-warm-black/70 to-warm-black/25" />
+          <div className="absolute inset-0 bg-linear-to-t from-warm-black via-warm-black/25 to-warm-black/70" />
+        </div>
+
+        <div className="relative mx-auto flex min-h-[86svh] max-w-7xl flex-col justify-center px-6 py-24 text-cream md:px-8 md:py-32">
+          <Reveal>
+            <span className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/10 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] backdrop-blur-md">
+              <span className="size-1.5 rounded-full bg-primary" /> One kitchen · Chef-owned · Lagos
+            </span>
+          </Reveal>
+          <Reveal delay={90}>
+            <h1 className="mt-6 max-w-4xl font-display text-[2.6rem] font-medium leading-[1.05] tracking-tight md:text-7xl">
+              Premium Catering.
+              <span className="block text-primary">Healthy Bowls.</span>
+              Corporate Meals.
+            </h1>
+          </Reveal>
+          <Reveal delay={170}>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/75 md:text-lg">
+              From executive boardroom lunches to weddings, private celebrations, healthy meal bowls
+              and large corporate catering, Folak delivers unforgettable food experiences with
+              exceptional service.
+            </p>
+          </Reveal>
+          <Reveal delay={250}>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button as="link" to="/menu" size="lg" icon={ArrowRight}>Order now</Button>
+              <Button
+                as="link"
+                to="/catering"
+                size="lg"
+                className="border border-cream/25 bg-cream/10 text-cream backdrop-blur-md hover:bg-cream/20"
+                variant="ghost"
+              >
+                Book catering
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={330}>
+            <dl className="mt-14 grid max-w-2xl grid-cols-2 gap-6 border-t border-cream/15 pt-8 sm:grid-cols-4">
+              {[
+                { v: 240, s: "+", l: "Corporate clients" },
+                { v: 92000, s: "+", l: "Meals served" },
+                { v: 800, s: "", l: "Guest capacity" },
+                { v: 99, s: "%", l: "On-time delivery" },
+              ].map((s) => (
+                <div key={s.l}>
+                  <dt className="font-display text-2xl md:text-3xl">
+                    <CountUp to={s.v} suffix={s.s} />
+                  </dt>
+                  <dd className="mt-1 text-[11px] uppercase tracking-widest text-cream/55">{s.l}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* OFFERINGS */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
+        <Reveal>
+          <SectionTitle
+            eyebrow="Our offerings"
+            title="Everything Folak brings to your table"
+            description="Eight ways to eat well — crafted in our own kitchen, delivered with hospitality that feels considered."
+          />
+        </Reveal>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {OFFERINGS.map((o, idx) => (
+            <Reveal key={o.title} delay={(idx % 4) * 70}>
+              <Link
+                to={o.to}
+                className="group surface-card flex h-full flex-col overflow-hidden p-0 hover-lift"
+              >
+                <div className="relative aspect-4/3 overflow-hidden bg-muted">
+                  <img
+                    src={o.img}
+                    alt={o.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.07]"
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-warm-black/60 to-transparent" />
+                  <span className="absolute left-4 top-4 grid size-10 place-items-center rounded-2xl bg-cream/85 text-warm-black backdrop-blur-md transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <o.icon className="size-5" />
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-display text-lg font-medium">{o.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{o.copy}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                    {o.cta}
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* FEATURED MENU */}
+      <section className="border-y border-border/60 bg-secondary/40">
+        <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
+          <Reveal>
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <SectionTitle
+                eyebrow="Featured menu"
+                title="Signature dishes, ready to order"
+                description="Swipe the categories. Every dish is cooked in the Folak kitchen and priced per serving."
+              />
+              <Link to="/menu" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary">
+                Full menu <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="scrollbar-none -mx-6 mt-10 flex gap-2 overflow-x-auto px-6 pb-1 md:mx-0 md:px-0">
+            {CATS.map((c) => (
+              <button
+                key={c}
+                onClick={() => setCat(c)}
+                aria-pressed={cat === c}
+                className={`h-11 shrink-0 rounded-full px-5 text-sm font-medium transition-all duration-200 ${
+                  cat === c
+                    ? "gradient-gold text-primary-foreground shadow-gold"
+                    : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {c}
+              </button>
+            ))}
           </div>
-          <h1 className="mt-6 font-display text-5xl font-medium leading-[0.95] tracking-tight md:text-7xl lg:text-[5.5rem]">
-            Home-cooked <br />
-            <em className="text-primary">Nigerian luxury,</em> <br />
-            delivered warm.
-          </h1>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
-            Small-batch jollof, egusi, suya and swallow — cooked every morning by verified home chefs, packed with care, at your door within the hour.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button as="link" to="/menu" size="lg" icon={Sparkles}>Order today's menu</Button>
-            <Button as="link" to="/catering" size="lg" variant="outlined" icon={ArrowRight}>Corporate catering</Button>
-          </div>
-          <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
-            {[
-              { k: "4.9★", v: "12k+ ratings" },
-              { k: "32 min", v: "Avg delivery" },
-              { k: "180+", v: "Home chefs" },
-            ].map((s) => (
-              <div key={s.k}>
-                <div className="font-display text-2xl md:text-3xl">{s.k}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{s.v}</div>
-              </div>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {dishes.map((d, idx) => (
+              <Reveal key={d.id} delay={(idx % 3) * 70}>
+                <article className="group surface-card flex h-full flex-col overflow-hidden p-0 hover-lift">
+                  <div className="relative aspect-4/3 overflow-hidden bg-muted">
+                    <img
+                      src={d.img}
+                      alt={d.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-display text-lg font-medium leading-tight">{d.name}</h3>
+                      <span className="shrink-0 font-display text-lg tabular-nums">
+                        ₦{d.price.toLocaleString()}
+                      </span>
+                    </div>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{d.desc}</p>
+                    {d.diets.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {d.diets.map((t) => (
+                          <Badge key={t} tone="success" dot={false}>{t}</Badge>
+                        ))}
+                      </div>
+                    )}
+                    <Link
+                      to="/menu"
+                      className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-border text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+                    >
+                      <Plus className="size-4" /> Add to order
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="relative">
-          <div className="relative aspect-square overflow-hidden rounded-4xl shadow-lux ring-1 ring-border">
-            <img src={IMG.hero} alt="Smoky party jollof rice with plantain and grilled chicken"
-              width={1600} height={1200} fetchPriority="high" decoding="async"
-              className="size-full object-cover" />
-            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-warm-black/50 via-transparent to-transparent" />
-            <div className="absolute left-5 top-5"><Badge tone="gold" dot={false}><Flame className="size-3" /> Chef's pick</Badge></div>
-            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-cream">
-              <div>
-                <div className="text-xs uppercase tracking-widest text-cream/70">Today's hero</div>
-                <div className="font-display text-2xl md:text-3xl">Smoky Party Jollof</div>
-                <div className="mt-1 text-xs text-cream/70">by Folak Kitchen · Ikoyi</div>
+      {/* WHY BUSINESSES CHOOSE FOLAK */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
+        <Reveal>
+          <SectionTitle
+            align="center"
+            eyebrow="Why Folak"
+            title="Why businesses choose Folak"
+            description="The details that make us the catering partner teams keep renewing with."
+          />
+        </Reveal>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {WHY.map((w, idx) => (
+            <Reveal key={w.t} delay={(idx % 3) * 60}>
+              <div className="surface-card h-full p-6 transition-colors hover:border-primary/40">
+                <span className="grid size-11 place-items-center rounded-2xl bg-primary-soft text-primary">
+                  <w.icon className="size-5" />
+                </span>
+                <h3 className="mt-4 font-display text-lg font-medium">{w.t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{w.c}</p>
               </div>
-              <div className="text-right">
-                <div className="font-display text-2xl md:text-3xl">₦8,500</div>
-                <div className="mt-1 text-xs text-cream/70">32 min</div>
-              </div>
-            </div>
-          </div>
-
-          {/* floating card */}
-          <div className="absolute -bottom-6 -left-6 hidden w-64 surface-card p-4 md:block animate-fade-up" style={{ animationDelay: "200ms" }}>
-            <div className="flex items-center gap-3">
-              <div className="grid size-10 place-items-center rounded-2xl bg-success/12 text-success pulse-ring"><Bike className="size-5" /></div>
-              <div>
-                <div className="text-xs uppercase tracking-widest text-muted-foreground">Live</div>
-                <div className="text-sm font-medium">Rider · 18 min away</div>
-              </div>
-            </div>
-          </div>
-          <div className="absolute -right-4 top-8 hidden surface-card p-3 md:flex items-center gap-2 animate-fade-up" style={{ animationDelay: "400ms" }}>
-            <div className="grid size-9 place-items-center rounded-xl gradient-gold text-primary-foreground shadow-gold"><Star className="size-4 fill-current" /></div>
-            <div>
-              <div className="font-display text-base leading-none">4.9</div>
-              <div className="text-[10px] text-muted-foreground">from 12,400 orders</div>
-            </div>
-          </div>
+            </Reveal>
+          ))}
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-/* ---------------- FEATURED ---------------- */
-function FeaturedMeals() {
-  const featured = MEALS.slice(0, 4);
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <SectionTitle eyebrow="Featured meals" title="This week's favourites" description="Hand-picked by our tasting team from what our chefs are cooking right now." />
-        <Button as="link" to="/meals" variant="outlined" icon={ArrowRight}>See all meals</Button>
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {featured.map((m) => <MealCard key={m.id} meal={m} />)}
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- TODAY'S MENU strip ---------------- */
-function TodaysMenu() {
-  const [tab, setTab] = useState("Meals");
-  const tabs = [
-    { l: "Meals", icon: Utensils },
-    { l: "Soups", icon: Leaf },
-    { l: "Swallow", icon: Flame },
-    { l: "Drinks", icon: Apple },
-  ];
-  const preview = MEALS.filter(m => {
-    if (tab === "Meals") return m.category === "meals";
-    if (tab === "Soups") return m.category === "soups";
-    if (tab === "Swallow") return m.category === "swallow";
-    return m.category === "drinks";
-  });
-  return (
-    <section className="border-y border-border bg-gradient-warm">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-center">
-          <div>
-            <SectionTitle eyebrow="Today's kitchen" title="Fresh, small-batch, warm." description="Every morning our chefs commit a limited menu. When today's tray sells out, that's it — no reheats, no shortcuts." />
-            <div className="mt-6 flex flex-wrap gap-2">
-              {tabs.map((t) => (
-                <button key={t.l} onClick={() => setTab(t.l)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all ${tab === t.l ? "gradient-gold text-primary-foreground shadow-gold" : "border border-border bg-card text-foreground hover:border-primary"}`}>
-                  <t.icon className="size-4" /> {t.l}
-                </button>
-              ))}
-            </div>
-            <Button as="link" to="/menu" size="lg" icon={ArrowRight} className="mt-8">Browse today's full menu</Button>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {(preview.length ? preview : MEALS.slice(0,2)).slice(0, 2).map((m) => <MealCard key={m.id} meal={m} />)}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- HOW IT WORKS ---------------- */
-function HowItWorks() {
-  const steps = [
-    { i: ChefHat, t: "Pick from today's menu", d: "Our chefs open the kitchen at 8am with a limited, hand-crafted menu." },
-    { i: Package, t: "We cook & pack with care", d: "Small-batch cooking, insulated packaging, warm to the door." },
-    { i: Bike, t: "Delivered in ~32 minutes", d: "Live tracking, verified riders, temperature-checked at drop-off." },
-  ];
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
-      <SectionTitle align="center" eyebrow="How it works" title="From pot to your door — warm." />
-      <div className="mt-14 grid gap-6 md:grid-cols-3">
-        {steps.map((s, i) => (
-          <div key={i} className="surface-card p-8 hover-lift animate-fade-up" style={{ animationDelay: `${i * 120}ms` }}>
-            <div className="mb-6 grid size-14 place-items-center rounded-2xl gradient-gold text-primary-foreground shadow-gold"><s.i className="size-6" /></div>
-            <div className="text-xs uppercase tracking-widest text-muted-foreground">Step 0{i + 1}</div>
-            <h3 className="mt-2 font-display text-2xl">{s.t}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- TESTIMONIALS ---------------- */
-function Testimonials() {
-  const quotes = [
-    { q: "Tastes like my grandmother's kitchen in Enugu, plated for a hotel. I've cancelled every other food subscription.", n: "Ifeoma A.", r: "VP, Fintech · Ikoyi" },
-    { q: "The jollof is the closest thing to a wedding party I've had in a Tuesday lunchbox. Ridiculously good.", n: "Tunde O.", r: "Product designer · Yaba" },
-    { q: "We use Folak for every board lunch now. Consistent, punctual, quietly luxurious.", n: "Adaeze M.", r: "COO, Terra Capital" },
-  ];
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-center">
-        <SectionTitle eyebrow="Loved in Lagos" title="A quiet cult following." description="12,000+ ratings and 96% repeat orders — because homemade should feel like home." />
-        <div className="grid gap-5 sm:grid-cols-2">
-          {quotes.map((q, i) => (
-            <figure key={i} className={`surface-card p-6 hover-lift ${i === 0 ? "sm:col-span-2" : ""}`}>
-              <div className="flex gap-0.5 text-primary">
-                {Array.from({ length: 5 }).map((_, k) => <Star key={k} className="size-4 fill-current" />)}
+      {/* CATERING SHOWCASE */}
+      <section className="border-y border-border/60 bg-secondary/40">
+        <div className="mx-auto max-w-7xl space-y-20 px-6 py-20 md:space-y-28 md:px-8 md:py-28">
+          {SHOWCASE.map((s, i) => (
+            <Reveal key={s.title}>
+              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                <div className={`relative overflow-hidden rounded-3xl shadow-lux ${i % 2 ? "lg:order-2" : ""}`}>
+                  <img
+                    src={s.img}
+                    alt={s.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-4/3 w-full object-cover transition-transform duration-1000 hover:scale-105"
+                  />
+                </div>
+                <div className={i % 2 ? "lg:order-1" : ""}>
+                  <div className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-medium uppercase tracking-wide text-primary">
+                    <span className="size-1.5 rounded-full bg-primary" /> {s.eyebrow}
+                  </div>
+                  <h3 className="mt-4 font-display text-3xl font-medium tracking-tight md:text-4xl">{s.title}</h3>
+                  <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">{s.copy}</p>
+                  <div className="mt-7">
+                    <Button as="link" to={s.to} icon={ArrowRight}>{s.cta}</Button>
+                  </div>
+                </div>
               </div>
-              <blockquote className="mt-4 font-display text-xl italic leading-snug md:text-2xl">"{q.q}"</blockquote>
-              <figcaption className="mt-6 flex items-center gap-3">
-                <div className="grid size-10 place-items-center rounded-full gradient-gold font-display text-sm text-primary-foreground">{q.n[0]}</div>
-                <div>
-                  <div className="text-sm font-medium">{q.n}</div>
-                  <div className="text-xs text-muted-foreground">{q.r}</div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
+        <Reveal>
+          <SectionTitle align="center" eyebrow="How it works" title="Five steps, zero stress" />
+        </Reveal>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {STEPS.map((s, i) => (
+            <Reveal key={s.t} delay={i * 70}>
+              <div className="surface-card relative h-full p-6">
+                <span className="absolute right-5 top-5 font-display text-3xl text-border">0{i + 1}</span>
+                <span className="grid size-11 place-items-center rounded-2xl gradient-gold text-primary-foreground shadow-gold">
+                  <s.icon className="size-5" />
+                </span>
+                <h3 className="mt-4 font-display text-base font-medium">{s.t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.c}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="border-y border-border/60 bg-secondary/40 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <Reveal>
+            <SectionTitle eyebrow="Testimonials" title="Trusted by teams, families and planners" />
+          </Reveal>
+        </div>
+        <div className="scrollbar-none mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 md:px-8">
+          {TESTIMONIALS.map((t) => (
+            <figure
+              key={t.n}
+              className="surface-card w-[86vw] shrink-0 snap-start p-7 sm:w-[420px]"
+            >
+              <Quote className="size-6 text-primary" />
+              <blockquote className="mt-4 font-display text-lg leading-relaxed">"{t.q}"</blockquote>
+              <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
+                <img src={t.i} alt="" loading="lazy" className="size-11 rounded-full object-cover" />
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium">{t.n}</div>
+                  <div className="truncate text-xs text-muted-foreground">{t.r}</div>
+                </div>
+                <div className="ml-auto flex gap-0.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="size-3.5 fill-primary text-primary" />
+                  ))}
                 </div>
               </figcaption>
             </figure>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-/* ---------------- CORPORATE ---------------- */
-function CorporateCatering() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
-      <div className="surface-card overflow-hidden p-0">
-        <div className="grid lg:grid-cols-2">
-          <div className="relative min-h-[320px] lg:min-h-[520px]">
-            <img src={IMG.catering} alt="Nigerian corporate catering spread" width={1600} height={1000}
-              loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-            <div className="pointer-events-none absolute inset-0 lg:bg-linear-to-r lg:from-transparent lg:to-card" />
-          </div>
-          <div className="p-8 md:p-14">
-            <Badge tone="gold" dot={false}><ShieldCheck className="size-3" /> Trusted by 40+ Lagos teams</Badge>
-            <h2 className="mt-5 font-display text-4xl font-medium tracking-tight md:text-5xl">Board lunches. Team offsites. Owambe.</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Bespoke Nigerian menus for 8 to 800 — planned by our head chef, priced transparently, served on ceramic or premium disposables.
-            </p>
-            <ul className="mt-6 space-y-3 text-sm">
-              {["Dedicated event lead","Free tasting for orders ₦250k+","Flexible net-30 billing","On-site service available"].map((l) => (
-                <li key={l} className="flex items-center gap-3">
-                  <span className="grid size-6 place-items-center rounded-full bg-primary-soft text-primary"><Star className="size-3 fill-current" /></span>
-                  <span>{l}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button as="link" to="/catering" size="lg" icon={ArrowRight}>Plan an event</Button>
-              <Button as="link" to="/contact" size="lg" variant="outlined">Talk to us</Button>
-            </div>
-          </div>
+      {/* GALLERY */}
+      <section className="py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <Reveal>
+            <SectionTitle
+              eyebrow="Gallery"
+              title="A look at the work"
+              description="Bowls, buffets, breakfast spreads and the kitchen behind them."
+            />
+          </Reveal>
         </div>
-      </div>
-    </section>
-  );
-}
+        <div className="scrollbar-none mt-10 flex snap-x gap-4 overflow-x-auto px-6 pb-2 md:px-8">
+          {GALLERY.map((g) => (
+            <figure
+              key={g.l}
+              className="group relative w-[72vw] shrink-0 snap-start overflow-hidden rounded-3xl shadow-elev sm:w-[340px]"
+            >
+              <img
+                src={g.i}
+                alt={g.l}
+                loading="lazy"
+                decoding="async"
+                className="aspect-3/4 w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-warm-black/70 via-transparent to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-5 text-sm font-medium text-cream">
+                {g.l}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
-/* ---------------- DOWNLOAD APP ---------------- */
-function DownloadApp() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
-      <div className="relative overflow-hidden rounded-4xl gradient-noir p-8 text-cream md:p-16">
-        <div className="absolute -right-32 -top-32 size-[420px] rounded-full bg-primary/25 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 size-[360px] rounded-full bg-gold/15 blur-3xl" />
-        <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-          <div>
-            <Badge tone="gold" dot={false}><Sparkles className="size-3" /> Folak · iOS & Android</Badge>
-            <h2 className="mt-5 font-display text-4xl font-medium tracking-tight md:text-6xl">Your kitchen, in your pocket.</h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-cream/70 md:text-lg">
-              Save favourite chefs, re-order in one tap, track your rider in real time, and get first access to weekend specials.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button className="inline-flex h-14 items-center gap-3 rounded-2xl bg-cream pl-5 pr-6 text-warm-black transition-transform hover:scale-[1.02]">
-                <Apple className="size-6" />
-                <div className="text-left leading-tight">
-                  <div className="text-[10px] uppercase tracking-widest opacity-60">Download on</div>
-                  <div className="font-display text-lg">App Store</div>
-                </div>
-              </button>
-              <button className="inline-flex h-14 items-center gap-3 rounded-2xl bg-cream pl-5 pr-6 text-warm-black transition-transform hover:scale-[1.02]">
-                <Smartphone className="size-6" />
-                <div className="text-left leading-tight">
-                  <div className="text-[10px] uppercase tracking-widest opacity-60">Get it on</div>
-                  <div className="font-display text-lg">Google Play</div>
-                </div>
-              </button>
-            </div>
-          </div>
-          <div className="relative mx-auto w-full max-w-xs">
-            <div className="mx-auto aspect-[9/18] w-64 rounded-[2.5rem] border-8 border-cream/10 bg-warm-black p-2 shadow-lux">
-              <div className="size-full overflow-hidden rounded-[2rem] bg-cream">
-                <img src={IMG.egusi} alt="" className="h-2/3 w-full object-cover" loading="lazy" />
-                <div className="p-4 text-warm-black">
-                  <div className="font-display text-lg leading-tight">Egusi & Pounded Yam</div>
-                  <div className="mt-1 text-[10px] opacity-60">by Folak Kitchen</div>
-                  <div className="mt-3 h-8 rounded-xl gradient-gold" />
-                </div>
+      {/* CORPORATE PARTNERSHIPS */}
+      <section className="mx-auto max-w-7xl px-6 pb-20 md:px-8 md:pb-28">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-4xl gradient-noir p-8 text-cream shadow-lux md:p-14">
+            <img
+              src={corporateImg}
+              alt=""
+              loading="lazy"
+              className="absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover opacity-30 lg:block"
+            />
+            <div className="absolute -left-24 top-0 size-[380px] rounded-full bg-primary/20 blur-3xl" />
+            <div className="relative max-w-xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] backdrop-blur-md">
+                <ShieldCheck className="size-3.5" /> Corporate partnerships
+              </span>
+              <h2 className="mt-5 font-display text-4xl font-medium leading-tight md:text-5xl">
+                Feed Your Team Better
+              </h2>
+              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                {[
+                  "Daily office meals",
+                  "Monthly catering plans",
+                  "Employee lunch programs",
+                  "Meeting refreshments",
+                  "Conference catering",
+                  "Custom corporate packages",
+                ].map((x) => (
+                  <li key={x} className="flex items-center gap-2.5 text-sm text-cream/85">
+                    <CheckCircle2 className="size-4 shrink-0 text-primary" /> {x}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-9">
+                <Button as="link" to="/catering" size="lg" icon={ArrowRight}>
+                  Request a corporate quote
+                </Button>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+        </Reveal>
+      </section>
 
-/* ---------------- FAQ ---------------- */
-function FAQ() {
-  const items = [
-    { q: "Where does Folak deliver?", a: "We currently deliver across mainland and island Lagos — Lekki, Ikoyi, VI, Yaba, Ikeja and surrounding areas. New zones roll out monthly." },
-    { q: "How fresh is the food, really?", a: "Every dish is cooked the morning of delivery in small batches. Nothing is stored overnight or reheated from bulk." },
-    { q: "Can I schedule for later?", a: "Yes — schedule up to 7 days ahead and we'll deliver within a 30-minute window." },
-    { q: "Do you cater weddings and corporate events?", a: "We do. Our events team handles guest counts from 8 to 800 — plan yours from the Catering page." },
-    { q: "What payment methods do you accept?", a: "Cards, transfers, USSD, and Folak Wallet. Corporate clients can invoice on net-30 terms." },
-  ];
-  const [open, setOpen] = useState(0);
-  return (
-    <section className="mx-auto max-w-4xl px-6 py-20 md:px-8 md:py-28">
-      <SectionTitle align="center" eyebrow="FAQ" title="Everything you need to know." />
-      <div className="mt-12 space-y-3">
-        {items.map((it, i) => (
-          <div key={i} className={`surface-card overflow-hidden p-0 transition-all ${open === i ? "shadow-lux" : ""}`}>
-            <button onClick={() => setOpen(open === i ? -1 : i)}
-              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
-              <span className="font-display text-lg md:text-xl">{it.q}</span>
-              <span className={`grid size-8 shrink-0 place-items-center rounded-full transition-all ${open === i ? "gradient-gold text-primary-foreground rotate-45" : "bg-secondary text-muted-foreground"}`}>
-                <Plus className="size-4" />
-              </span>
-            </button>
-            {open === i && (
-              <div className="animate-fade-up px-6 pb-6 text-sm leading-relaxed text-muted-foreground">{it.a}</div>
-            )}
-          </div>
-        ))}
+      {/* CLOSING CTA */}
+      <section className="border-t border-border/60 gradient-warm">
+        <div className="mx-auto max-w-3xl px-6 py-24 text-center md:py-32">
+          <Reveal>
+            <h2 className="font-display text-4xl font-medium leading-tight tracking-tight md:text-6xl">
+              Exceptional Food.
+              <span className="block text-primary">Beautifully Served.</span>
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+              Order lunch for today, plan next quarter's meetings, or design a menu for the night
+              everyone will remember.
+            </p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <Button as="link" to="/menu" size="lg" icon={ArrowRight}>Order food</Button>
+              <Button as="link" to="/catering" size="lg" variant="dark">Book catering</Button>
+              <Button as="link" to="/office" size="lg" variant="outlined">Request a quote</Button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* STICKY MOBILE ORDER BUTTON */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-30 flex justify-center px-5 md:hidden">
+        <Link
+          to="/menu"
+          className="pointer-events-auto inline-flex h-14 w-full max-w-md items-center justify-between gap-2 rounded-2xl gradient-gold px-6 text-primary-foreground shadow-gold"
+        >
+          <span className="text-base font-medium">Order now</span>
+          <ChevronRight className="size-5" />
+        </Link>
       </div>
-    </section>
+    </PageShell>
   );
 }

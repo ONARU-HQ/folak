@@ -303,7 +303,8 @@ export function SiteFooter() {
               <span className="font-display text-2xl font-semibold tracking-tight">Folak</span>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/70">
-              Premium Nigerian homemade food — cooked in small batches by verified home chefs, delivered warm.
+              Premium catering, healthy bowls and corporate meals — cooked in our own kitchen and
+              delivered beautifully across Lagos.
             </p>
             <div className="mt-6 flex gap-2">
               {[Instagram, Twitter, Facebook].map((I, i) => (
@@ -316,14 +317,14 @@ export function SiteFooter() {
           </div>
           {[
             { t: "Order", links: [["/menu","Today's menu"],["/meals","Meals"],["/soups","Soups"],["/swallow","Swallow"],["/drinks","Drinks"]] },
-            { t: "Company", links: [["/about","About"],["/catering","Catering"],["/contact","Contact"]] },
+            { t: "Company", links: [["/about","About"],["/catering","Catering"],["/office","Corporate meals"],["/catering","Private events"],["/contact","FAQs"],["/contact","Contact"],["/contact","Careers"]] },
             { t: "Account", links: [["/profile","Profile"],["/orders","Orders"],["/wishlist","Wishlist"],["/tracking","Track order"]] },
           ].map((col) => (
             <div key={col.t}>
               <div className="text-xs uppercase tracking-widest text-cream/50">{col.t}</div>
               <ul className="mt-4 space-y-3 text-sm">
                 {col.links.map(([to, label]) => (
-                  <li key={to}><Link to={to} className="text-cream/80 transition-colors hover:text-primary">{label}</Link></li>
+                  <li key={label}><Link to={to} className="text-cream/80 transition-colors hover:text-primary">{label}</Link></li>
                 ))}
               </ul>
             </div>
