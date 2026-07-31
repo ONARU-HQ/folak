@@ -303,7 +303,8 @@ export function SiteFooter() {
               <span className="font-display text-2xl font-semibold tracking-tight">Folak</span>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/70">
-              Premium Nigerian homemade food — cooked in small batches by verified home chefs, delivered warm.
+              Premium catering, healthy bowls and corporate meals — cooked in our own kitchen and
+              delivered beautifully across Lagos.
             </p>
             <div className="mt-6 flex gap-2">
               {[Instagram, Twitter, Facebook].map((I, i) => (
