@@ -317,7 +317,7 @@ export function SiteFooter() {
           </div>
           {[
             { t: "Order", links: [["/menu","Today's menu"],["/meals","Meals"],["/soups","Soups"],["/swallow","Swallow"],["/drinks","Drinks"]] },
-            { t: "Company", links: [["/about","About"],["/catering","Catering"],["/contact","Contact"]] },
+            { t: "Company", links: [["/about","About"],["/catering","Catering"],["/office","Corporate meals"],["/catering","Private events"],["/contact","FAQs"],["/contact","Contact"],["/contact","Careers"]] },
             { t: "Account", links: [["/profile","Profile"],["/orders","Orders"],["/wishlist","Wishlist"],["/tracking","Track order"]] },
           ].map((col) => (
             <div key={col.t}>
