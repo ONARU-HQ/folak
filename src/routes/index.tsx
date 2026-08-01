@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PageShell, Button, Badge, SectionTitle, IMG } from "@/components/folak/ui";
+import { useAuth } from "@/hooks/useAuth";
 import {
   ArrowRight, Salad, Briefcase, PartyPopper, Croissant, Package, Wine, Gift, Truck,
   Star, Sparkles, ShieldCheck, Clock, Leaf, Users, HeartHandshake, BadgeCheck,
@@ -102,14 +103,14 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
 /* ---------- Data ---------- */
 
 const OFFERINGS = [
-  { icon: Salad, title: "Signature Bowls", copy: "Fresh, healthy, beautifully crafted bowls made daily.", img: bowlImg, to: "/meals", cta: "Browse bowls" },
-  { icon: Briefcase, title: "Corporate Meals", copy: "Daily office lunches, executive meetings, conferences and team catering.", img: corporateImg, to: "/office", cta: "Feed your team" },
-  { icon: PartyPopper, title: "Event Catering", copy: "Luxury catering for weddings, birthdays, dinners, launches and celebrations.", img: weddingImg, to: "/catering", cta: "Book catering" },
-  { icon: Croissant, title: "Breakfast Packages", copy: "Premium breakfast boxes, pastries, coffee and executive morning catering.", img: breakfastImg, to: "/menu", cta: "View packages" },
-  { icon: Package, title: "Lunch Boxes", copy: "Individually packaged premium meals, perfect for teams and events.", img: lunchBoxImg, to: "/office", cta: "Order boxes" },
-  { icon: Wine, title: "Private Dining", copy: "Curated menus and elevated dining experiences, chef-led from start to finish.", img: privateImg, to: "/catering", cta: "Enquire" },
-  { icon: Gift, title: "Gift Boxes", copy: "Beautifully packaged gourmet food gifts for clients and loved ones.", img: giftImg, to: "/menu", cta: "Send a gift" },
-  { icon: Truck, title: "Scheduled Delivery", copy: "Daily and weekly meal plans delivered fresh to homes and offices.", img: IMG.hero, to: "/office", cta: "Start a plan" },
+  { icon: Salad, title: "Signature Bowls", copy: "Fresh, healthy, beautifully crafted bowls made daily.", img: bowlImg, to: "/meals", hash: undefined, cta: "Browse bowls" },
+  { icon: Briefcase, title: "Corporate Meals", copy: "Daily office lunches, executive meetings, conferences and team catering.", img: corporateImg, to: "/office", hash: "builder", cta: "Feed your team" },
+  { icon: PartyPopper, title: "Event Catering", copy: "Luxury catering for weddings, birthdays, dinners, launches and celebrations.", img: weddingImg, to: "/catering", hash: "quote", cta: "Book catering" },
+  { icon: Croissant, title: "Breakfast Packages", copy: "Premium breakfast boxes, pastries, coffee and executive morning catering.", img: breakfastImg, to: "/menu", hash: undefined, cta: "View packages" },
+  { icon: Package, title: "Lunch Boxes", copy: "Individually packaged premium meals, perfect for teams and events.", img: lunchBoxImg, to: "/office", hash: "builder", cta: "Order boxes" },
+  { icon: Wine, title: "Private Dining", copy: "Curated menus and elevated dining experiences, chef-led from start to finish.", img: privateImg, to: "/catering", hash: "quote", cta: "Enquire" },
+  { icon: Gift, title: "Gift Boxes", copy: "Beautifully packaged gourmet food gifts for clients and loved ones.", img: giftImg, to: "/menu", hash: undefined, cta: "Send a gift" },
+  { icon: Truck, title: "Scheduled Delivery", copy: "Daily and weekly meal plans delivered fresh to homes and offices.", img: IMG.hero, to: "/office", hash: "builder", cta: "Start a plan" },
 ] as const;
 
 type Diet = "Vegetarian" | "Vegan" | "High Protein" | "Gluten Free";
@@ -149,10 +150,10 @@ const WHY = [
 ];
 
 const SHOWCASE = [
-  { img: corporateImg, eyebrow: "Corporate catering", title: "Boardrooms that run on better food", copy: "Executive meetings, conferences, office lunches, seminars and training sessions — packaged, labelled and delivered on schedule.", to: "/office", cta: "Explore office lunch" },
-  { img: weddingImg, eyebrow: "Weddings & celebrations", title: "Luxury catering, elegantly presented", copy: "Canapés, live stations and plated service styled to your palette, with a hospitality team that keeps the room flowing.", to: "/catering", cta: "Book your date" },
-  { img: bowlImg, eyebrow: "Healthy bowls", title: "Fresh ingredients, balanced by design", copy: "Customisable grains, proteins and dressings built with a nutritionist so daily eating stays effortless.", to: "/meals", cta: "Build a bowl" },
-  { img: privateImg, eyebrow: "Private events", title: "Chef-curated, intimately served", copy: "Multi-course menus for exclusive gatherings, with wine pairing and full setup handled end to end.", to: "/catering", cta: "Request a menu" },
+  { img: corporateImg, eyebrow: "Corporate catering", title: "Boardrooms that run on better food", copy: "Executive meetings, conferences, office lunches, seminars and training sessions — packaged, labelled and delivered on schedule.", to: "/office", hash: "builder", cta: "Explore office lunch" },
+  { img: weddingImg, eyebrow: "Weddings & celebrations", title: "Luxury catering, elegantly presented", copy: "Canapés, live stations and plated service styled to your palette, with a hospitality team that keeps the room flowing.", to: "/catering", hash: "quote", cta: "Book your date" },
+  { img: bowlImg, eyebrow: "Healthy bowls", title: "Fresh ingredients, balanced by design", copy: "Customisable grains, proteins and dressings built with a nutritionist so daily eating stays effortless.", to: "/meals", hash: undefined, cta: "Build a bowl" },
+  { img: privateImg, eyebrow: "Private events", title: "Chef-curated, intimately served", copy: "Multi-course menus for exclusive gatherings, with wine pairing and full setup handled end to end.", to: "/catering", hash: "quote", cta: "Request a menu" },
 ];
 
 const STEPS = [
@@ -185,6 +186,7 @@ const GALLERY = [
 /* ---------- Page ---------- */
 
 function HomePage() {
+  const { user } = useAuth();
   const [cat, setCat] = useState<(typeof CATS)[number]>("Bowls");
   const dishes = DISHES.filter((d) => d.cat === cat);
 
@@ -230,12 +232,22 @@ function HomePage() {
               <Button
                 as="link"
                 to="/catering"
+                hash="quote"
                 size="lg"
                 className="border border-cream/25 bg-cream/10 text-cream backdrop-blur-md hover:bg-cream/20"
                 variant="ghost"
               >
                 Book catering
               </Button>
+              {user ? (
+                <Button as="link" to="/orders" size="lg" variant="ghost" className="text-cream hover:bg-cream/10">
+                  My orders
+                </Button>
+              ) : (
+                <Button as="link" to="/auth" size="lg" variant="ghost" className="text-cream hover:bg-cream/10">
+                  Sign in
+                </Button>
+              )}
             </div>
           </Reveal>
           <Reveal delay={330}>
@@ -272,6 +284,7 @@ function HomePage() {
             <Reveal key={o.title} delay={(idx % 4) * 70}>
               <Link
                 to={o.to}
+                hash={o.hash}
                 className="group surface-card flex h-full flex-col overflow-hidden p-0 hover-lift"
               >
                 <div className="relative aspect-4/3 overflow-hidden bg-muted">
@@ -423,7 +436,7 @@ function HomePage() {
                   <h3 className="mt-4 font-display text-3xl font-medium tracking-tight md:text-4xl">{s.title}</h3>
                   <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">{s.copy}</p>
                   <div className="mt-7">
-                    <Button as="link" to={s.to} icon={ArrowRight}>{s.cta}</Button>
+                    <Button as="link" to={s.to} hash={s.hash} icon={ArrowRight}>{s.cta}</Button>
                   </div>
                 </div>
               </div>
@@ -550,10 +563,15 @@ function HomePage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-9">
-                <Button as="link" to="/catering" size="lg" icon={ArrowRight}>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Button as="link" to="/catering" hash="quote" size="lg" icon={ArrowRight}>
                   Request a corporate quote
                 </Button>
+                {user && (
+                  <Button as="link" to="/catering-status" size="lg" variant="outlined" className="border-cream/25 text-cream hover:border-primary">
+                    My requests
+                  </Button>
+                )}
               </div>
             </div>
           </div>
@@ -574,8 +592,10 @@ function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button as="link" to="/menu" size="lg" icon={ArrowRight}>Order food</Button>
-              <Button as="link" to="/catering" size="lg" variant="dark">Book catering</Button>
-              <Button as="link" to="/office" size="lg" variant="outlined">Request a quote</Button>
+              <Button as="link" to="/catering" hash="quote" size="lg" variant="dark">Book catering</Button>
+              <Button as="link" to={user ? "/office-plans" : "/office"} hash={user ? undefined : "builder"} size="lg" variant="outlined">
+                {user ? "My office plans" : "Request a quote"}
+              </Button>
             </div>
           </Reveal>
         </div>

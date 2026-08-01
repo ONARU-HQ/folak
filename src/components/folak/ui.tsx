@@ -10,7 +10,7 @@ import {
 
 export function Button({
   variant = "primary", size = "md", children, icon: Icon, className = "", type = "button",
-  as = "button", to, href, onClick, disabled,
+  as = "button", to, hash, href, onClick, disabled,
 }: {
   variant?: "primary" | "secondary" | "ghost" | "outlined" | "destructive" | "dark";
   size?: "sm" | "md" | "lg";
@@ -19,7 +19,7 @@ export function Button({
   className?: string;
   type?: "button" | "submit";
   as?: "button" | "link" | "a";
-  to?: string; href?: string; onClick?: () => void; disabled?: boolean;
+  to?: string; hash?: string; href?: string; onClick?: () => void; disabled?: boolean;
 }) {
   const sizes = {
     sm: "h-9 px-4 text-sm rounded-xl gap-1.5",
@@ -36,7 +36,7 @@ export function Button({
   };
   const cls = `inline-flex items-center justify-center font-medium transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none ${sizes[size]} ${variants[variant]} ${className}`;
   const content = (<>{Icon && <Icon className="size-4" />}{children}</>);
-  if (as === "link" && to) return <Link to={to} className={cls}>{content}</Link>;
+  if (as === "link" && to) return <Link to={to} hash={hash} className={cls}>{content}</Link>;
   if (as === "a" && href) return <a href={href} className={cls}>{content}</a>;
   return <button type={type} onClick={onClick} disabled={disabled} className={cls}>{content}</button>;
 }
