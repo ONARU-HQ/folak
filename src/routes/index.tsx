@@ -149,10 +149,10 @@ const WHY = [
 ];
 
 const SHOWCASE = [
-  { img: corporateImg, eyebrow: "Corporate catering", title: "Boardrooms that run on better food", copy: "Executive meetings, conferences, office lunches, seminars and training sessions — packaged, labelled and delivered on schedule.", to: "/office", cta: "Explore office lunch" },
-  { img: weddingImg, eyebrow: "Weddings & celebrations", title: "Luxury catering, elegantly presented", copy: "Canapés, live stations and plated service styled to your palette, with a hospitality team that keeps the room flowing.", to: "/catering", cta: "Book your date" },
-  { img: bowlImg, eyebrow: "Healthy bowls", title: "Fresh ingredients, balanced by design", copy: "Customisable grains, proteins and dressings built with a nutritionist so daily eating stays effortless.", to: "/meals", cta: "Build a bowl" },
-  { img: privateImg, eyebrow: "Private events", title: "Chef-curated, intimately served", copy: "Multi-course menus for exclusive gatherings, with wine pairing and full setup handled end to end.", to: "/catering", cta: "Request a menu" },
+  { img: corporateImg, eyebrow: "Corporate catering", title: "Boardrooms that run on better food", copy: "Executive meetings, conferences, office lunches, seminars and training sessions — packaged, labelled and delivered on schedule.", to: "/office", hash: "builder", cta: "Explore office lunch" },
+  { img: weddingImg, eyebrow: "Weddings & celebrations", title: "Luxury catering, elegantly presented", copy: "Canapés, live stations and plated service styled to your palette, with a hospitality team that keeps the room flowing.", to: "/catering", hash: "quote", cta: "Book your date" },
+  { img: bowlImg, eyebrow: "Healthy bowls", title: "Fresh ingredients, balanced by design", copy: "Customisable grains, proteins and dressings built with a nutritionist so daily eating stays effortless.", to: "/meals", hash: undefined, cta: "Build a bowl" },
+  { img: privateImg, eyebrow: "Private events", title: "Chef-curated, intimately served", copy: "Multi-course menus for exclusive gatherings, with wine pairing and full setup handled end to end.", to: "/catering", hash: "quote", cta: "Request a menu" },
 ];
 
 const STEPS = [
