@@ -272,6 +272,7 @@ function HomePage() {
             <Reveal key={o.title} delay={(idx % 4) * 70}>
               <Link
                 to={o.to}
+                hash={o.hash}
                 className="group surface-card flex h-full flex-col overflow-hidden p-0 hover-lift"
               >
                 <div className="relative aspect-4/3 overflow-hidden bg-muted">
