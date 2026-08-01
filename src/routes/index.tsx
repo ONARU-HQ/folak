@@ -185,6 +185,7 @@ const GALLERY = [
 /* ---------- Page ---------- */
 
 function HomePage() {
+  const { user } = useAuth();
   const [cat, setCat] = useState<(typeof CATS)[number]>("Bowls");
   const dishes = DISHES.filter((d) => d.cat === cat);
 
