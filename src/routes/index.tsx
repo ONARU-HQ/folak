@@ -436,7 +436,7 @@ function HomePage() {
                   <h3 className="mt-4 font-display text-3xl font-medium tracking-tight md:text-4xl">{s.title}</h3>
                   <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">{s.copy}</p>
                   <div className="mt-7">
-                    <Button as="link" to={s.to} icon={ArrowRight}>{s.cta}</Button>
+                    <Button as="link" to={s.to} hash={s.hash} icon={ArrowRight}>{s.cta}</Button>
                   </div>
                 </div>
               </div>
