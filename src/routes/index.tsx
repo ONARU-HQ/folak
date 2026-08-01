@@ -592,8 +592,10 @@ function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button as="link" to="/menu" size="lg" icon={ArrowRight}>Order food</Button>
-              <Button as="link" to="/catering" size="lg" variant="dark">Book catering</Button>
-              <Button as="link" to="/office" size="lg" variant="outlined">Request a quote</Button>
+              <Button as="link" to="/catering" hash="quote" size="lg" variant="dark">Book catering</Button>
+              <Button as="link" to={user ? "/office-plans" : "/office"} hash={user ? undefined : "builder"} size="lg" variant="outlined">
+                {user ? "My office plans" : "Request a quote"}
+              </Button>
             </div>
           </Reveal>
         </div>
