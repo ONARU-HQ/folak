@@ -563,10 +563,15 @@ function HomePage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-9">
-                <Button as="link" to="/catering" size="lg" icon={ArrowRight}>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Button as="link" to="/catering" hash="quote" size="lg" icon={ArrowRight}>
                   Request a corporate quote
                 </Button>
+                {user && (
+                  <Button as="link" to="/catering-status" size="lg" variant="outlined" className="border-cream/25 text-cream hover:border-primary">
+                    My requests
+                  </Button>
+                )}
               </div>
             </div>
           </div>
