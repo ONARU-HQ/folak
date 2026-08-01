@@ -102,14 +102,14 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
 /* ---------- Data ---------- */
 
 const OFFERINGS = [
-  { icon: Salad, title: "Signature Bowls", copy: "Fresh, healthy, beautifully crafted bowls made daily.", img: bowlImg, to: "/meals", cta: "Browse bowls" },
-  { icon: Briefcase, title: "Corporate Meals", copy: "Daily office lunches, executive meetings, conferences and team catering.", img: corporateImg, to: "/office", cta: "Feed your team" },
-  { icon: PartyPopper, title: "Event Catering", copy: "Luxury catering for weddings, birthdays, dinners, launches and celebrations.", img: weddingImg, to: "/catering", cta: "Book catering" },
-  { icon: Croissant, title: "Breakfast Packages", copy: "Premium breakfast boxes, pastries, coffee and executive morning catering.", img: breakfastImg, to: "/menu", cta: "View packages" },
-  { icon: Package, title: "Lunch Boxes", copy: "Individually packaged premium meals, perfect for teams and events.", img: lunchBoxImg, to: "/office", cta: "Order boxes" },
-  { icon: Wine, title: "Private Dining", copy: "Curated menus and elevated dining experiences, chef-led from start to finish.", img: privateImg, to: "/catering", cta: "Enquire" },
-  { icon: Gift, title: "Gift Boxes", copy: "Beautifully packaged gourmet food gifts for clients and loved ones.", img: giftImg, to: "/menu", cta: "Send a gift" },
-  { icon: Truck, title: "Scheduled Delivery", copy: "Daily and weekly meal plans delivered fresh to homes and offices.", img: IMG.hero, to: "/office", cta: "Start a plan" },
+  { icon: Salad, title: "Signature Bowls", copy: "Fresh, healthy, beautifully crafted bowls made daily.", img: bowlImg, to: "/meals", hash: undefined, cta: "Browse bowls" },
+  { icon: Briefcase, title: "Corporate Meals", copy: "Daily office lunches, executive meetings, conferences and team catering.", img: corporateImg, to: "/office", hash: "builder", cta: "Feed your team" },
+  { icon: PartyPopper, title: "Event Catering", copy: "Luxury catering for weddings, birthdays, dinners, launches and celebrations.", img: weddingImg, to: "/catering", hash: "quote", cta: "Book catering" },
+  { icon: Croissant, title: "Breakfast Packages", copy: "Premium breakfast boxes, pastries, coffee and executive morning catering.", img: breakfastImg, to: "/menu", hash: undefined, cta: "View packages" },
+  { icon: Package, title: "Lunch Boxes", copy: "Individually packaged premium meals, perfect for teams and events.", img: lunchBoxImg, to: "/office", hash: "builder", cta: "Order boxes" },
+  { icon: Wine, title: "Private Dining", copy: "Curated menus and elevated dining experiences, chef-led from start to finish.", img: privateImg, to: "/catering", hash: "quote", cta: "Enquire" },
+  { icon: Gift, title: "Gift Boxes", copy: "Beautifully packaged gourmet food gifts for clients and loved ones.", img: giftImg, to: "/menu", hash: undefined, cta: "Send a gift" },
+  { icon: Truck, title: "Scheduled Delivery", copy: "Daily and weekly meal plans delivered fresh to homes and offices.", img: IMG.hero, to: "/office", hash: "builder", cta: "Start a plan" },
 ] as const;
 
 type Diet = "Vegetarian" | "Vegan" | "High Protein" | "Gluten Free";
