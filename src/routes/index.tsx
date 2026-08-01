@@ -249,7 +249,6 @@ function HomePage() {
                 </Button>
               )}
             </div>
-            </div>
           </Reveal>
           <Reveal delay={330}>
             <dl className="mt-14 grid max-w-2xl grid-cols-2 gap-6 border-t border-cream/15 pt-8 sm:grid-cols-4">
