@@ -10,7 +10,7 @@ import {
 
 export function Button({
   variant = "primary", size = "md", children, icon: Icon, className = "", type = "button",
-  as = "button", to, href, onClick, disabled,
+  as = "button", to, hash, href, onClick, disabled,
 }: {
   variant?: "primary" | "secondary" | "ghost" | "outlined" | "destructive" | "dark";
   size?: "sm" | "md" | "lg";
