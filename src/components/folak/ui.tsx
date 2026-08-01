@@ -19,7 +19,7 @@ export function Button({
   className?: string;
   type?: "button" | "submit";
   as?: "button" | "link" | "a";
-  to?: string; href?: string; onClick?: () => void; disabled?: boolean;
+  to?: string; hash?: string; href?: string; onClick?: () => void; disabled?: boolean;
 }) {
   const sizes = {
     sm: "h-9 px-4 text-sm rounded-xl gap-1.5",
