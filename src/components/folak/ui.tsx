@@ -36,7 +36,7 @@ export function Button({
   };
   const cls = `inline-flex items-center justify-center font-medium transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none ${sizes[size]} ${variants[variant]} ${className}`;
   const content = (<>{Icon && <Icon className="size-4" />}{children}</>);
-  if (as === "link" && to) return <Link to={to} className={cls}>{content}</Link>;
+  if (as === "link" && to) return <Link to={to} hash={hash} className={cls}>{content}</Link>;
   if (as === "a" && href) return <a href={href} className={cls}>{content}</a>;
   return <button type={type} onClick={onClick} disabled={disabled} className={cls}>{content}</button>;
 }
