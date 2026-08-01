@@ -232,12 +232,23 @@ function HomePage() {
               <Button
                 as="link"
                 to="/catering"
+                hash="quote"
                 size="lg"
                 className="border border-cream/25 bg-cream/10 text-cream backdrop-blur-md hover:bg-cream/20"
                 variant="ghost"
               >
                 Book catering
               </Button>
+              {user ? (
+                <Button as="link" to="/orders" size="lg" variant="ghost" className="text-cream hover:bg-cream/10">
+                  My orders
+                </Button>
+              ) : (
+                <Button as="link" to="/auth" size="lg" variant="ghost" className="text-cream hover:bg-cream/10">
+                  Sign in
+                </Button>
+              )}
+            </div>
             </div>
           </Reveal>
           <Reveal delay={330}>
