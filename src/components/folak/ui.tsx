@@ -153,13 +153,11 @@ export function MealCard({ meal, priority = false }: { meal: Meal; priority?: bo
 /* ---------- Nav / Footer ---------- */
 
 const NAV_LINKS = [
-  { to: "/menu", label: "Today's menu" },
-  { to: "/meals", label: "Meals" },
-  { to: "/soups", label: "Soups" },
-  { to: "/swallow", label: "Swallow" },
-  { to: "/drinks", label: "Drinks" },
-  { to: "/office", label: "Office Lunch" },
-  { to: "/catering", label: "Catering" },
+  { to: "/catering", label: "Event Catering" },
+  { to: "/office", label: "Corporate Lunch" },
+  { to: "/soups", label: "Bulk Soups" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function SiteNav() {
