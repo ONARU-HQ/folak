@@ -310,9 +310,9 @@ export function SiteFooter() {
             </div>
           </div>
           {[
-            { t: "Order", links: [["/menu","Today's menu"],["/meals","Meals"],["/soups","Soups"],["/swallow","Swallow"],["/drinks","Drinks"]] },
-            { t: "Company", links: [["/about","About"],["/catering","Catering"],["/office","Corporate meals"],["/catering","Private events"],["/contact","FAQs"],["/contact","Contact"],["/contact","Careers"]] },
-            { t: "Account", links: [["/profile","Profile"],["/orders","Orders"],["/wishlist","Wishlist"],["/tracking","Track order"]] },
+            { t: "Services", links: [["/catering","Event catering"],["/office","Corporate lunch"],["/soups","Bulk soups & family packs"],["/catering","Private events"]] },
+            { t: "Company", links: [["/about","About"],["/contact","FAQs"],["/contact","Contact"],["/contact","Careers"]] },
+            { t: "Account", links: [["/profile","Profile"],["/catering-status","Catering requests"],["/office-plans","Office plans"],["/orders","Orders"]] },
           ].map((col) => (
             <div key={col.t}>
               <div className="text-xs uppercase tracking-widest text-cream/50">{col.t}</div>
