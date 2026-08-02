@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PageShell, Button, Badge, SectionTitle, IMG } from "@/components/folak/ui";
 import { useAuth } from "@/hooks/useAuth";
 import {
-  ArrowRight, Salad, Briefcase, PartyPopper, Croissant, Package, Wine, Gift, Truck,
+  ArrowRight, Salad, Soup, Briefcase, PartyPopper, Croissant, Package, Wine, Gift, Truck,
   Star, Sparkles, ShieldCheck, Clock, Leaf, Users, HeartHandshake, BadgeCheck,
   MousePointerClick, ChefHat, CalendarDays, CheckCircle2, Quote, Plus, ChevronRight,
 } from "lucide-react";
