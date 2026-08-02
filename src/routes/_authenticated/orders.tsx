@@ -50,7 +50,7 @@ function Orders() {
             </div>
             <h3 className="mt-4 font-display text-2xl">No orders yet.</h3>
             <p className="mt-2 text-sm text-muted-foreground">Explore today's kitchen and place your first order.</p>
-            <Link to="/menu" className="mt-6 inline-block"><Button size="md" icon={ArrowRight}>Browse menu</Button></Link>
+            <Link to="/soups" className="mt-6 inline-block"><Button size="md" icon={ArrowRight}>Order soup packs</Button></Link>
           </div>
         )}
         {orders.map(o => {

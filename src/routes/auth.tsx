@@ -34,7 +34,7 @@ function Auth() {
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((_e, s) => {
-      if (s?.user) nav({ to: (redirect as any) || "/menu", replace: true });
+      if (s?.user) nav({ to: (redirect as any) || "/catering", replace: true });
     });
     return () => data.subscription.unsubscribe();
   }, [nav, redirect]);
