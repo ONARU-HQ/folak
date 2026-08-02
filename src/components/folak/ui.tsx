@@ -246,7 +246,7 @@ export function SiteNav() {
               )}
             </nav>
             <div className="border-t border-border p-5">
-              <Button as="link" to="/menu" size="lg" icon={Sparkles} className="w-full">Order now</Button>
+              <Button as="link" to="/catering" hash="quote" size="lg" icon={Sparkles} className="w-full">Request a quote</Button>
             </div>
           </div>
         </div>
@@ -259,9 +259,9 @@ export function MobileTabBar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const items = [
     { to: "/", i: Home, l: "Home" },
-    { to: "/menu", i: Search, l: "Menu" },
-    { to: "/checkout", i: ShoppingBag, l: "Bag" },
-    { to: "/orders", i: Clock, l: "Orders" },
+    { to: "/catering", i: Sparkles, l: "Catering" },
+    { to: "/office", i: Briefcase, l: "Corporate" },
+    { to: "/soups", i: Soup, l: "Soups" },
     { to: "/profile", i: User, l: "You" },
   ];
   return (
