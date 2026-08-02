@@ -3,7 +3,7 @@ import { useState, type ReactNode, type ComponentType } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import {
   Search, ShoppingBag, User, Home, Clock, Menu as MenuIcon, X, Bell, MapPin,
-  Instagram, Twitter, Facebook, ArrowRight, Star, Plus, Heart, Sparkles,
+  Instagram, Twitter, Facebook, ArrowRight, Star, Plus, Heart, Sparkles, Briefcase, Soup,
 } from "lucide-react";
 
 /* ---------- Primitives ---------- */
