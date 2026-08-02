@@ -227,7 +227,7 @@ export function SiteNav() {
                 </Link>
               ))}
               <div className="my-3 border-t border-border" />
-              {[{to:"/about",l:"About"},{to:"/contact",l:"Contact"},{to:"/office-plans",l:"Office plans"},{to:"/catering-status",l:"Catering requests"},{to:"/profile",l:"Profile"},{to:"/orders",l:"Previous orders"},{to:"/wishlist",l:"Wishlist"}].map(x=>(
+              {[{to:"/office-plans",l:"My office plans"},{to:"/catering-status",l:"My catering requests"},{to:"/profile",l:"Profile"},{to:"/orders",l:"Previous orders"}].map(x=>(
                 <Link key={x.to} to={x.to} onClick={() => setOpen(false)}
                   className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
                   {x.l}<ArrowRight className="size-4" />
