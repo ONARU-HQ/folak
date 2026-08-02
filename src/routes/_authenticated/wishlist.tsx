@@ -29,7 +29,7 @@ function Wishlist() {
             <div className="mx-auto grid size-16 place-items-center rounded-3xl bg-primary-soft text-primary mb-5"><Heart className="size-6"/></div>
             <div className="font-display text-2xl">Nothing saved yet</div>
             <p className="mt-2 text-sm text-muted-foreground">Tap the heart on any meal to save it here for later.</p>
-            <Button as="link" to="/menu" className="mt-6" icon={ArrowRight}>Browse menu</Button>
+            <Button as="link" to="/soups" className="mt-6" icon={ArrowRight}>Browse soup packs</Button>
           </div>
         )}
       </section>

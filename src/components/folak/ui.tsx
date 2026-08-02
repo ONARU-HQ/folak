@@ -3,7 +3,7 @@ import { useState, type ReactNode, type ComponentType } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import {
   Search, ShoppingBag, User, Home, Clock, Menu as MenuIcon, X, Bell, MapPin,
-  Instagram, Twitter, Facebook, ArrowRight, Star, Plus, Heart, Sparkles,
+  Instagram, Twitter, Facebook, ArrowRight, Star, Plus, Heart, Sparkles, Briefcase, Soup,
 } from "lucide-react";
 
 /* ---------- Primitives ---------- */
@@ -153,13 +153,11 @@ export function MealCard({ meal, priority = false }: { meal: Meal; priority?: bo
 /* ---------- Nav / Footer ---------- */
 
 const NAV_LINKS = [
-  { to: "/menu", label: "Today's menu" },
-  { to: "/meals", label: "Meals" },
-  { to: "/soups", label: "Soups" },
-  { to: "/swallow", label: "Swallow" },
-  { to: "/drinks", label: "Drinks" },
-  { to: "/office", label: "Office Lunch" },
-  { to: "/catering", label: "Catering" },
+  { to: "/catering", label: "Event Catering" },
+  { to: "/office", label: "Corporate Lunch" },
+  { to: "/soups", label: "Bulk Soups" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function SiteNav() {
@@ -188,10 +186,6 @@ export function SiteNav() {
             })}
           </nav>
           <div className="flex items-center justify-end gap-1.5">
-            <Link to="/wishlist" aria-label="Wishlist"
-              className="hidden size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:grid">
-              <Heart className="size-4" />
-            </Link>
             {user ? (
               <Link to="/profile" aria-label="Profile"
                 className="hidden size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:grid">
@@ -203,10 +197,10 @@ export function SiteNav() {
                 Sign in
               </Link>
             )}
-            <Link to="/checkout"
+            <Link to="/catering" hash="quote"
               className="inline-flex h-11 items-center gap-2 rounded-full gradient-gold pl-4 pr-5 text-primary-foreground shadow-gold transition-transform hover:scale-[1.02]">
-              <ShoppingBag className="size-4" />
-              <span className="text-sm font-medium">Bag · 3</span>
+              <Sparkles className="size-4" />
+              <span className="text-sm font-medium">Request a quote</span>
             </Link>
             <button aria-label="Menu" onClick={() => setOpen(true)}
               className="grid size-10 place-items-center rounded-full hover:bg-secondary lg:hidden">
@@ -233,7 +227,7 @@ export function SiteNav() {
                 </Link>
               ))}
               <div className="my-3 border-t border-border" />
-              {[{to:"/about",l:"About"},{to:"/contact",l:"Contact"},{to:"/office-plans",l:"Office plans"},{to:"/catering-status",l:"Catering requests"},{to:"/profile",l:"Profile"},{to:"/orders",l:"Previous orders"},{to:"/wishlist",l:"Wishlist"}].map(x=>(
+              {[{to:"/office-plans",l:"My office plans"},{to:"/catering-status",l:"My catering requests"},{to:"/profile",l:"Profile"},{to:"/orders",l:"Previous orders"}].map(x=>(
                 <Link key={x.to} to={x.to} onClick={() => setOpen(false)}
                   className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
                   {x.l}<ArrowRight className="size-4" />
@@ -252,7 +246,7 @@ export function SiteNav() {
               )}
             </nav>
             <div className="border-t border-border p-5">
-              <Button as="link" to="/menu" size="lg" icon={Sparkles} className="w-full">Order now</Button>
+              <Button as="link" to="/catering" hash="quote" size="lg" icon={Sparkles} className="w-full">Request a quote</Button>
             </div>
           </div>
         </div>
@@ -265,9 +259,9 @@ export function MobileTabBar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const items = [
     { to: "/", i: Home, l: "Home" },
-    { to: "/menu", i: Search, l: "Menu" },
-    { to: "/checkout", i: ShoppingBag, l: "Bag" },
-    { to: "/orders", i: Clock, l: "Orders" },
+    { to: "/catering", i: Sparkles, l: "Catering" },
+    { to: "/office", i: Briefcase, l: "Corporate" },
+    { to: "/soups", i: Soup, l: "Soups" },
     { to: "/profile", i: User, l: "You" },
   ];
   return (
@@ -316,9 +310,9 @@ export function SiteFooter() {
             </div>
           </div>
           {[
-            { t: "Order", links: [["/menu","Today's menu"],["/meals","Meals"],["/soups","Soups"],["/swallow","Swallow"],["/drinks","Drinks"]] },
-            { t: "Company", links: [["/about","About"],["/catering","Catering"],["/office","Corporate meals"],["/catering","Private events"],["/contact","FAQs"],["/contact","Contact"],["/contact","Careers"]] },
-            { t: "Account", links: [["/profile","Profile"],["/orders","Orders"],["/wishlist","Wishlist"],["/tracking","Track order"]] },
+            { t: "Services", links: [["/catering","Event catering"],["/office","Corporate lunch"],["/soups","Bulk soups & family packs"],["/catering","Private events"]] },
+            { t: "Company", links: [["/about","About"],["/contact","FAQs"],["/contact","Contact"],["/contact","Careers"]] },
+            { t: "Account", links: [["/profile","Profile"],["/catering-status","Catering requests"],["/office-plans","Office plans"],["/orders","Orders"]] },
           ].map((col) => (
             <div key={col.t}>
               <div className="text-xs uppercase tracking-widest text-cream/50">{col.t}</div>

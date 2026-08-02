@@ -47,7 +47,7 @@ function Tracking() {
       <PageShell>
         <PageHeader eyebrow="Tracking" title="No active order." description="When you place an order, live tracking appears here." />
         <div className="mx-auto max-w-md px-6 pb-20 text-center">
-          <Link to="/menu"><Button size="lg">Browse menu</Button></Link>
+          <Link to="/soups"><Button size="lg">Order soup packs</Button></Link>
         </div>
       </PageShell>
     );
