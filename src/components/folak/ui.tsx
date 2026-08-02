@@ -186,10 +186,6 @@ export function SiteNav() {
             })}
           </nav>
           <div className="flex items-center justify-end gap-1.5">
-            <Link to="/wishlist" aria-label="Wishlist"
-              className="hidden size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:grid">
-              <Heart className="size-4" />
-            </Link>
             {user ? (
               <Link to="/profile" aria-label="Profile"
                 className="hidden size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:grid">
@@ -201,10 +197,10 @@ export function SiteNav() {
                 Sign in
               </Link>
             )}
-            <Link to="/checkout"
+            <Link to="/catering" hash="quote"
               className="inline-flex h-11 items-center gap-2 rounded-full gradient-gold pl-4 pr-5 text-primary-foreground shadow-gold transition-transform hover:scale-[1.02]">
-              <ShoppingBag className="size-4" />
-              <span className="text-sm font-medium">Bag · 3</span>
+              <Sparkles className="size-4" />
+              <span className="text-sm font-medium">Request a quote</span>
             </Link>
             <button aria-label="Menu" onClick={() => setOpen(true)}
               className="grid size-10 place-items-center rounded-full hover:bg-secondary lg:hidden">
