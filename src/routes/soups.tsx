@@ -72,7 +72,8 @@ function BulkSoups() {
     if (!picked.length) { setError("Pick at least one soup"); return; }
     setError(null); setBusy(true);
     try {
-      const requestNumber = `SOUP-${Date.now().toString().slice(-6)}`;
+      const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+      const requestNumber = `SOUP-${Date.now().toString(36).slice(-5).toUpperCase()}-${rand}`;
       const { error: err } = await supabase.from("catering_requests").insert({
         request_number: requestNumber,
         user_id: user?.id ?? null,
@@ -105,7 +106,7 @@ function BulkSoups() {
       >
         <div className="flex flex-wrap gap-3">
           <Button as="a" href="#order" size="lg" icon={ArrowRight}>Start a bulk order</Button>
-          {user && <Button as="link" to="/catering-status" size="lg" variant="outlined">My orders</Button>}
+          {user && <Button as="link" to="/soup-status" size="lg" variant="outlined">My soup orders</Button>}
         </div>
       </PageHeader>
 
@@ -171,8 +172,8 @@ function BulkSoups() {
             </p>
             <div className="mt-6 flex justify-center gap-3">
               {user
-                ? <Link to="/catering-status"><Button icon={ArrowRight}>Track order</Button></Link>
-                : <Link to="/auth" search={{ redirect: "/catering-status" }}><Button icon={ArrowRight}>Create account to track</Button></Link>}
+                ? <Link to="/soup-status"><Button icon={ArrowRight}>Track order</Button></Link>
+                : <Link to="/auth" search={{ redirect: "/soup-status" }}><Button icon={ArrowRight}>Create account to track</Button></Link>}
               <Button variant="outlined" onClick={() => setDone(null)}>New order</Button>
             </div>
           </div>
