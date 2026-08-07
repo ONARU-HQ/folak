@@ -41,6 +41,7 @@ import { Route as AuthenticatedOfficePlansRouteImport } from './routes/_authenti
 import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
 import { Route as AuthenticatedCateringStatusRouteImport } from './routes/_authenticated/catering-status'
 import { Route as AppMealIdRouteImport } from './routes/app.meal.$id'
+import { Route as AuthenticatedAdminSoupRequestsRouteImport } from './routes/_authenticated/admin/soup-requests'
 
 const SoupsRoute = SoupsRouteImport.update({
   id: '/soups',
@@ -203,6 +204,12 @@ const AppMealIdRoute = AppMealIdRouteImport.update({
   path: '/meal/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AuthenticatedAdminSoupRequestsRoute =
+  AuthenticatedAdminSoupRequestsRouteImport.update({
+    id: '/admin/soup-requests',
+    path: '/admin/soup-requests',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/app/search': typeof AppSearchRoute
   '/app/tracking': typeof AppTrackingRoute
   '/app/': typeof AppIndexRoute
+  '/admin/soup-requests': typeof AuthenticatedAdminSoupRequestsRoute
   '/app/meal/$id': typeof AppMealIdRoute
 }
 export interface FileRoutesByTo {
@@ -267,6 +275,7 @@ export interface FileRoutesByTo {
   '/app/search': typeof AppSearchRoute
   '/app/tracking': typeof AppTrackingRoute
   '/app': typeof AppIndexRoute
+  '/admin/soup-requests': typeof AuthenticatedAdminSoupRequestsRoute
   '/app/meal/$id': typeof AppMealIdRoute
 }
 export interface FileRoutesById {
@@ -302,6 +311,7 @@ export interface FileRoutesById {
   '/app/search': typeof AppSearchRoute
   '/app/tracking': typeof AppTrackingRoute
   '/app/': typeof AppIndexRoute
+  '/_authenticated/admin/soup-requests': typeof AuthenticatedAdminSoupRequestsRoute
   '/app/meal/$id': typeof AppMealIdRoute
 }
 export interface FileRouteTypes {
@@ -337,6 +347,7 @@ export interface FileRouteTypes {
     | '/app/search'
     | '/app/tracking'
     | '/app/'
+    | '/admin/soup-requests'
     | '/app/meal/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -369,6 +380,7 @@ export interface FileRouteTypes {
     | '/app/search'
     | '/app/tracking'
     | '/app'
+    | '/admin/soup-requests'
     | '/app/meal/$id'
   id:
     | '__root__'
@@ -403,6 +415,7 @@ export interface FileRouteTypes {
     | '/app/search'
     | '/app/tracking'
     | '/app/'
+    | '/_authenticated/admin/soup-requests'
     | '/app/meal/$id'
   fileRoutesById: FileRoutesById
 }
@@ -644,6 +657,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppMealIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_authenticated/admin/soup-requests': {
+      id: '/_authenticated/admin/soup-requests'
+      path: '/admin/soup-requests'
+      fullPath: '/admin/soup-requests'
+      preLoaderRoute: typeof AuthenticatedAdminSoupRequestsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -656,6 +676,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSoupStatusRoute: typeof AuthenticatedSoupStatusRoute
   AuthenticatedTrackingRoute: typeof AuthenticatedTrackingRoute
   AuthenticatedWishlistRoute: typeof AuthenticatedWishlistRoute
+  AuthenticatedAdminSoupRequestsRoute: typeof AuthenticatedAdminSoupRequestsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -667,6 +688,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSoupStatusRoute: AuthenticatedSoupStatusRoute,
   AuthenticatedTrackingRoute: AuthenticatedTrackingRoute,
   AuthenticatedWishlistRoute: AuthenticatedWishlistRoute,
+  AuthenticatedAdminSoupRequestsRoute: AuthenticatedAdminSoupRequestsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
