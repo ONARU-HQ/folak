@@ -34,6 +34,7 @@ import { Route as AppCartRouteImport } from './routes/app.cart'
 import { Route as AppAddressesRouteImport } from './routes/app.addresses'
 import { Route as AuthenticatedWishlistRouteImport } from './routes/_authenticated/wishlist'
 import { Route as AuthenticatedTrackingRouteImport } from './routes/_authenticated/tracking'
+import { Route as AuthenticatedSoupStatusRouteImport } from './routes/_authenticated/soup-status'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedOfficePlansRouteImport } from './routes/_authenticated/office-plans'
@@ -165,6 +166,11 @@ const AuthenticatedTrackingRoute = AuthenticatedTrackingRouteImport.update({
   path: '/tracking',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSoupStatusRoute = AuthenticatedSoupStatusRouteImport.update({
+  id: '/soup-status',
+  path: '/soup-status',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/office-plans': typeof AuthenticatedOfficePlansRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/soup-status': typeof AuthenticatedSoupStatusRoute
   '/tracking': typeof AuthenticatedTrackingRoute
   '/wishlist': typeof AuthenticatedWishlistRoute
   '/app/addresses': typeof AppAddressesRoute
@@ -243,6 +250,7 @@ export interface FileRoutesByTo {
   '/office-plans': typeof AuthenticatedOfficePlansRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/soup-status': typeof AuthenticatedSoupStatusRoute
   '/tracking': typeof AuthenticatedTrackingRoute
   '/wishlist': typeof AuthenticatedWishlistRoute
   '/app/addresses': typeof AppAddressesRoute
@@ -277,6 +285,7 @@ export interface FileRoutesById {
   '/_authenticated/office-plans': typeof AuthenticatedOfficePlansRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/soup-status': typeof AuthenticatedSoupStatusRoute
   '/_authenticated/tracking': typeof AuthenticatedTrackingRoute
   '/_authenticated/wishlist': typeof AuthenticatedWishlistRoute
   '/app/addresses': typeof AppAddressesRoute
@@ -311,6 +320,7 @@ export interface FileRouteTypes {
     | '/office-plans'
     | '/orders'
     | '/profile'
+    | '/soup-status'
     | '/tracking'
     | '/wishlist'
     | '/app/addresses'
@@ -342,6 +352,7 @@ export interface FileRouteTypes {
     | '/office-plans'
     | '/orders'
     | '/profile'
+    | '/soup-status'
     | '/tracking'
     | '/wishlist'
     | '/app/addresses'
@@ -375,6 +386,7 @@ export interface FileRouteTypes {
     | '/_authenticated/office-plans'
     | '/_authenticated/orders'
     | '/_authenticated/profile'
+    | '/_authenticated/soup-status'
     | '/_authenticated/tracking'
     | '/_authenticated/wishlist'
     | '/app/addresses'
@@ -583,6 +595,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTrackingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/soup-status': {
+      id: '/_authenticated/soup-status'
+      path: '/soup-status'
+      fullPath: '/soup-status'
+      preLoaderRoute: typeof AuthenticatedSoupStatusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
       path: '/profile'
@@ -634,6 +653,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOfficePlansRoute: typeof AuthenticatedOfficePlansRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedSoupStatusRoute: typeof AuthenticatedSoupStatusRoute
   AuthenticatedTrackingRoute: typeof AuthenticatedTrackingRoute
   AuthenticatedWishlistRoute: typeof AuthenticatedWishlistRoute
 }
@@ -644,6 +664,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOfficePlansRoute: AuthenticatedOfficePlansRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedSoupStatusRoute: AuthenticatedSoupStatusRoute,
   AuthenticatedTrackingRoute: AuthenticatedTrackingRoute,
   AuthenticatedWishlistRoute: AuthenticatedWishlistRoute,
 }
@@ -703,13 +724,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
