@@ -60,7 +60,7 @@ function AdminSoupRequests() {
   });
 
   const save = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: { status: Row["status"]; event_date: string; admin_notes: string; quoted_kobo: number | null } }) => {
+    mutationFn: async ({ id, patch }: { id: string; patch: { status: (typeof STATUSES)[number]; event_date: string; admin_notes: string; quoted_kobo: number | null } }) => {
       const { error } = await supabase.from("catering_requests").update(patch).eq("id", id);
       if (error) throw error;
     },
@@ -146,7 +146,7 @@ function AdminSoupRequests() {
                   save.mutate({
                     id: r.id,
                     patch: {
-                      status: String(f.get("status")) as Row["status"],
+                      status: String(f.get("status")) as (typeof STATUSES)[number],
                       event_date: String(f.get("event_date")),
                       admin_notes: String(f.get("admin_notes")),
                       quoted_kobo: quoted ? Math.round(Number(quoted) * 100) : null,
