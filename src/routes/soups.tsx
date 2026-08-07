@@ -72,7 +72,8 @@ function BulkSoups() {
     if (!picked.length) { setError("Pick at least one soup"); return; }
     setError(null); setBusy(true);
     try {
-      const requestNumber = `SOUP-${Date.now().toString().slice(-6)}`;
+      const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+      const requestNumber = `SOUP-${Date.now().toString(36).slice(-5).toUpperCase()}-${rand}`;
       const { error: err } = await supabase.from("catering_requests").insert({
         request_number: requestNumber,
         user_id: user?.id ?? null,
