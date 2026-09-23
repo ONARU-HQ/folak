@@ -21,13 +21,12 @@ export const Route = createFileRoute("/")({
   component: HomePage,
   head: () => ({
     meta: [
-      { title: "Folak — Premium Catering, Healthy Bowls & Corporate Meals" },
+      { title: "Premium Catering in Lagos | Corporate & Event Catering — Folak" },
       {
         name: "description",
         content:
           "Folak is a premium catering service in Lagos, serving weddings, private events and corporate teams with chef-prepared Nigerian food from our own kitchen.",
       },
-      { title: "Premium Catering in Lagos | Corporate & Event Catering — Folak" },
       { property: "og:title", content: "Premium Catering in Lagos | Corporate & Event Catering — Folak" },
       {
         property: "og:description",
