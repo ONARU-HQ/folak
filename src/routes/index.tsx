@@ -21,19 +21,38 @@ export const Route = createFileRoute("/")({
   component: HomePage,
   head: () => ({
     meta: [
-      { title: "Folak — Premium Catering, Healthy Bowls & Corporate Meals" },
+      { title: "Premium Catering in Lagos | Corporate & Event Catering — Folak" },
       {
         name: "description",
         content:
-          "Folak delivers premium catering, healthy bowls and corporate meals — executive lunches, weddings, private dining and scheduled meal plans across Lagos.",
+          "Folak is a premium catering service in Lagos, serving weddings, private events and corporate teams with chef-prepared Nigerian food from our own kitchen.",
       },
-      { property: "og:title", content: "Folak — Premium Catering, Healthy Bowls & Corporate Meals" },
+      { property: "og:title", content: "Premium Catering in Lagos | Corporate & Event Catering — Folak" },
       {
         property: "og:description",
-        content: "Executive boardroom lunches, weddings, healthy bowls and scheduled meal plans, beautifully served.",
+        content: "Premium catering in Lagos for weddings, private events and corporate teams, prepared in Folak’s own kitchen.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Premium Catering in Lagos",
+          serviceType: ["Event catering", "Corporate catering", "Office lunch plans", "Nigerian bulk soups"],
+          areaServed: { "@type": "City", name: "Lagos" },
+          provider: {
+            "@type": "Organization",
+            name: "Folak",
+            url: "https://folak.lovable.app",
+          },
+          description:
+            "Chef-prepared Nigerian catering for weddings, private events and corporate teams in Lagos, from Folak’s own kitchen.",
+        }),
+      },
     ],
   }),
 });
@@ -215,15 +234,15 @@ function HomePage() {
           <Reveal delay={90}>
             <h1 className="mt-6 max-w-4xl font-display text-[2.6rem] font-medium leading-[1.05] tracking-tight md:text-7xl">
               Premium Catering.
-              <span className="block text-primary">Healthy Bowls.</span>
-              Corporate Meals.
+              <span className="block text-primary">in Lagos.</span>
+              Corporate &amp; Event Dining.
             </h1>
           </Reveal>
           <Reveal delay={170}>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/75 md:text-lg">
-              From executive boardroom lunches to weddings, private celebrations, healthy meal bowls
-              and large corporate catering, Folak delivers unforgettable food experiences with
-              exceptional service.
+              Folak is a Lagos catering service for weddings, private celebrations and corporate
+              events. Our own kitchen prepares Nigerian menus, executive lunches and event spreads,
+              delivered with considered service.
             </p>
           </Reveal>
           <Reveal delay={250}>
