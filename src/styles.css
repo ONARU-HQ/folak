@@ -5,14 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Folak — Premium Nigerian Homemade Food
- * Design language: warm, luxury African, modern SaaS.
+ * FOLAK CATERING SERVICES — Good Food. Great Gatherings.
+ * Palette: Forest Green #0F3D2E · Warm Gold #D4A017 · Burnt Orange #E65A00 ·
+ *          Cream #FFF8EE · Soft Beige #EADCC5
+ * Display: Playfair Display · Body: Montserrat
  * 8pt spacing, large radii, soft gradients, premium shadows.
  */
 
 @theme inline {
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -52,93 +54,138 @@
   --color-warm-black: var(--warm-black);
   --color-gold: var(--gold);
   --color-gold-deep: var(--gold-deep);
+  --color-burnt: var(--burnt);
 
-  --shadow-soft: 0 1px 2px oklch(0.2 0.03 60 / 0.04), 0 2px 8px oklch(0.2 0.03 60 / 0.04);
-  --shadow-elev: 0 4px 12px oklch(0.2 0.03 60 / 0.06), 0 12px 32px oklch(0.2 0.03 60 / 0.08);
-  --shadow-lux: 0 8px 24px oklch(0.2 0.03 60 / 0.08), 0 24px 64px oklch(0.2 0.03 60 / 0.12);
-  --shadow-gold: 0 8px 24px oklch(0.72 0.16 70 / 0.28);
+  --shadow-soft: 0 1px 2px oklch(0.2 0.03 160 / 0.04), 0 2px 8px oklch(0.2 0.03 160 / 0.04);
+  --shadow-elev: 0 4px 12px oklch(0.2 0.03 160 / 0.06), 0 12px 32px oklch(0.2 0.03 160 / 0.08);
+  --shadow-lux: 0 8px 24px oklch(0.2 0.03 160 / 0.08), 0 24px 64px oklch(0.2 0.03 160 / 0.12);
+  --shadow-gold: 0 8px 24px oklch(0.72 0.16 75 / 0.30);
 
-  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.13 82) 0%, oklch(0.68 0.16 62) 100%);
-  --gradient-warm: linear-gradient(180deg, oklch(0.985 0.015 85) 0%, oklch(0.96 0.03 80) 100%);
-  --gradient-noir: linear-gradient(135deg, oklch(0.22 0.02 60) 0%, oklch(0.14 0.015 55) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.85 0.12 85) 0%, oklch(0.74 0.15 72) 100%);
+  --gradient-warm: linear-gradient(180deg, #FFF8EE 0%, #F6EBD7 100%);
+  --gradient-noir: linear-gradient(135deg, #0F3D2E 0%, #06251B 100%);
+  --gradient-forest: linear-gradient(160deg, #14503C 0%, #0F3D2E 55%, #082A20 100%);
 }
 
 :root {
   --radius: 20px;
 
-  /* Folak palette */
-  --cream: oklch(0.985 0.015 85);         /* Cream White */
-  --warm-black: oklch(0.18 0.015 55);     /* Warm Black */
-  --gold: oklch(0.75 0.15 72);            /* Primary Gold */
-  --gold-deep: oklch(0.62 0.17 62);       /* Deep Gold accent */
+  /* Folak Catering Services palette */
+  --cream: #FFF8EE;                       /* Cream White */
+  --warm-black: #0A231A;                  /* Deep Forest Black */
+  --gold: #D4A017;                        /* Warm Gold */
+  --gold-deep: #B4830F;                   /* Deep Gold accent */
+  --burnt: #E65A00;                       /* Burnt Orange accent */
 
-  --background: oklch(0.985 0.015 85);
-  --foreground: oklch(0.18 0.015 55);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.015 55);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.015 55);
+  --background: #FFF8EE;
+  --foreground: #123227;
+  --card: #FFFFFF;
+  --card-foreground: #123227;
+  --popover: #FFFFFF;
+  --popover-foreground: #123227;
 
-  --primary: oklch(0.62 0.17 62);
-  --primary-foreground: oklch(0.985 0.015 85);
-  --primary-soft: oklch(0.94 0.05 82);
+  --primary: #0F3D2E;
+  --primary-foreground: #FFF8EE;
+  --primary-soft: #E4EEE6;
 
-  --secondary: oklch(0.95 0.02 80);
-  --secondary-foreground: oklch(0.22 0.02 60);
+  --secondary: #EADCC5;
+  --secondary-foreground: #123227;
 
-  --muted: oklch(0.955 0.015 82);
-  --muted-foreground: oklch(0.5 0.02 60);
+  --muted: #F3ECDD;
+  --muted-foreground: #6C766B;
 
-  --accent: oklch(0.94 0.05 82);
-  --accent-foreground: oklch(0.35 0.09 60);
+  --accent: #EADCC5;
+  --accent-foreground: #B04308;
 
   --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.99 0.01 80);
   --success: oklch(0.62 0.13 155);
   --success-foreground: oklch(0.99 0.01 155);
-  --warning: oklch(0.78 0.15 75);
-  --warning-foreground: oklch(0.25 0.05 60);
+  --warning: #E65A00;
+  --warning-foreground: #FFF8EE;
   --info: oklch(0.62 0.11 235);
   --info-foreground: oklch(0.99 0.01 235);
 
-  --border: oklch(0.9 0.015 75);
-  --input: oklch(0.92 0.012 75);
-  --ring: oklch(0.72 0.15 68);
+  --border: #E6DCC6;
+  --input: #E9E0CD;
+  --ring: #D4A017;
 }
 
 .dark {
-  --background: oklch(0.16 0.012 55);
-  --foreground: oklch(0.97 0.012 82);
-  --card: oklch(0.22 0.018 58);
-  --card-foreground: oklch(0.97 0.012 82);
-  --popover: oklch(0.22 0.018 58);
-  --popover-foreground: oklch(0.97 0.012 82);
+  --background: #0A231A;
+  --foreground: #F5EFE2;
+  --card: #103025;
+  --card-foreground: #F5EFE2;
+  --popover: #103025;
+  --popover-foreground: #F5EFE2;
 
-  --primary: oklch(0.78 0.14 72);
-  --primary-foreground: oklch(0.18 0.015 55);
-  --primary-soft: oklch(0.32 0.06 65);
+  --primary: #D4A017;
+  --primary-foreground: #0A231A;
+  --primary-soft: #1B4A38;
 
-  --secondary: oklch(0.26 0.02 58);
-  --secondary-foreground: oklch(0.97 0.012 82);
+  --secondary: #17402F;
+  --secondary-foreground: #F5EFE2;
 
-  --muted: oklch(0.24 0.018 58);
-  --muted-foreground: oklch(0.7 0.02 75);
+  --muted: #143629;
+  --muted-foreground: #9DB0A4;
 
-  --accent: oklch(0.32 0.06 65);
-  --accent-foreground: oklch(0.94 0.04 80);
+  --accent: #1B4A38;
+  --accent-foreground: #F0D78C;
+
+  --destructive: oklch(0.65 0.22 27);
+  --destructive-foreground: oklch(0.99 0.01 80);
+  --success: oklch(0.72 0.14 155);
+  --success-foreground: #0A231A;
+  --warning: #E65A00;
+  --warning-foreground: #FFF8EE;
+  --info: oklch(0.72 0.12 235);
+  --info-foreground: #0A231A;
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: #D4A017;
+}
+
+/* Mobile app — warm dark glass, per the approved reference screens */
+.folak-night {
+  --background: oklch(0.17 0.012 50);
+  --foreground: oklch(0.96 0.012 80);
+  --card: oklch(0.23 0.015 50);
+  --card-foreground: oklch(0.96 0.012 80);
+  --popover: oklch(0.23 0.015 50);
+  --popover-foreground: oklch(0.96 0.012 80);
+
+  --primary: #D4A017;
+  --primary-foreground: oklch(0.18 0.02 55);
+  --primary-soft: oklch(0.31 0.05 70);
+
+  --secondary: oklch(0.27 0.015 50);
+  --secondary-foreground: oklch(0.96 0.012 80);
+
+  --muted: oklch(0.26 0.012 50);
+  --muted-foreground: oklch(0.71 0.02 70);
+
+  --accent: oklch(0.31 0.03 60);
+  --accent-foreground: oklch(0.94 0.05 80);
 
   --destructive: oklch(0.65 0.22 27);
   --destructive-foreground: oklch(0.99 0.01 80);
   --success: oklch(0.72 0.14 155);
   --success-foreground: oklch(0.15 0.02 155);
-  --warning: oklch(0.82 0.15 75);
-  --warning-foreground: oklch(0.2 0.03 60);
+  --warning: #E65A00;
+  --warning-foreground: #FFF8EE;
   --info: oklch(0.72 0.12 235);
   --info-foreground: oklch(0.15 0.02 235);
 
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.75 0.15 72);
+  --ring: #D4A017;
+
+  --cream: oklch(0.96 0.012 80);
+  --warm-black: oklch(0.13 0.01 50);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.85 0.12 85) 0%, oklch(0.74 0.15 72) 100%);
+  --gradient-noir: linear-gradient(135deg, #0F3D2E 0%, #06251B 100%);
 }
 
 @layer base {
@@ -156,7 +203,7 @@
   }
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 }
 
@@ -175,6 +222,9 @@
 }
 @utility gradient-noir {
   background-image: var(--gradient-noir);
+}
+@utility gradient-forest {
+  background-image: var(--gradient-forest);
 }
 
 @utility shadow-soft {
@@ -214,6 +264,14 @@
   0% { stroke-dashoffset: 40; }
   100% { stroke-dashoffset: 0; }
 }
+@keyframes folak-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-1deg); }
+}
+@keyframes folak-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 
 @utility animate-fade-up {
   animation: folak-fade-up 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -229,4 +287,13 @@
 }
 @utility pulse-ring {
   animation: folak-pulse-ring 1.6s ease-out infinite;
+}
+@utility animate-float {
+  animation: folak-float 7s ease-in-out infinite;
+}
+@utility animate-float-slow {
+  animation: folak-float 10s ease-in-out infinite;
+}
+@utility animate-marquee {
+  animation: folak-marquee 32s linear infinite;
 }
