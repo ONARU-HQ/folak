@@ -5,9 +5,16 @@ import { Home, Search, Receipt, Gift, User, ChevronLeft, Bell, MapPin } from "lu
 /* ---------------- Mobile app chrome ---------------- */
 
 export function AppFrame({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-[520px] flex-col bg-background text-foreground">
-      <div className="flex-1 pb-28">{children}</div>
+    <div className="folak-night relative mx-auto flex min-h-screen w-full max-w-[520px] flex-col overflow-x-clip bg-background text-foreground">
+      {/* Warm ambient glows */}
+      <div aria-hidden className="pointer-events-none absolute -left-32 top-40 size-96 rounded-full bg-gold/10 blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute -right-28 bottom-24 size-80 rounded-full bg-burnt/10 blur-[110px]" />
+      {/* Keyed by route so each screen replays its staggered entrance */}
+      <div key={pathname} className="app-stage relative flex-1 pb-28">
+        {children}
+      </div>
       <AppTabBar />
     </div>
   );
@@ -18,7 +25,7 @@ export function AppTopBar({
   unread = 2,
 }: { location?: string; unread?: number }) {
   return (
-    <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-border/40 bg-background/85 backdrop-blur-xl">
       <div className="flex items-center justify-between px-5 pt-5 pb-3">
         <Link to="/app/addresses" className="flex min-w-0 items-center gap-2">
           <span className="grid size-9 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary">
@@ -50,7 +57,7 @@ export function AppTopBar({
 
 export function AppBackBar({ title, right }: { title: string; right?: ReactNode }) {
   return (
-    <header className="sticky top-0 z-30 bg-background/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-border/40 bg-background/90 backdrop-blur-xl">
       <div className="grid h-16 grid-cols-[auto_1fr_auto] items-center gap-3 px-5">
         <button
           onClick={() => window.history.back()}
@@ -79,7 +86,7 @@ function AppTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[520px] px-4 pb-[max(env(safe-area-inset-bottom),16px)] pt-2"
+      className="animate-fade-up fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[520px] px-4 pb-[max(env(safe-area-inset-bottom),16px)] pt-2"
     >
       <div className="surface-card flex items-center justify-around p-2 shadow-lux">
         {TABS.map((t) => {

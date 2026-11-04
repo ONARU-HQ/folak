@@ -27,7 +27,7 @@ function Tracking() {
       <AppBackBar title="Order #FLK-8241" />
 
       {/* Map illustration */}
-      <div className="relative mx-5 h-56 overflow-hidden rounded-3xl bg-secondary shadow-lux">
+      <div className="relative mx-5 h-56 overflow-hidden rounded-3xl bg-card shadow-lux ring-1 ring-border/60">
         <svg viewBox="0 0 400 220" className="absolute inset-0 size-full">
           <defs>
             <linearGradient id="g" x1="0" x2="1">
@@ -35,11 +35,11 @@ function Tracking() {
               <stop offset="1" stopColor="oklch(0.68 0.16 62)" />
             </linearGradient>
           </defs>
-          <rect width="400" height="220" fill="oklch(0.96 0.02 85)" />
-          <path d="M 20 40 L 380 60" stroke="oklch(0.9 0.02 80)" strokeWidth="18" fill="none" />
-          <path d="M 40 200 L 360 180" stroke="oklch(0.9 0.02 80)" strokeWidth="18" fill="none" />
-          <path d="M 100 20 L 120 220" stroke="oklch(0.9 0.02 80)" strokeWidth="14" fill="none" />
-          <path d="M 280 20 L 300 220" stroke="oklch(0.9 0.02 80)" strokeWidth="14" fill="none" />
+          <rect width="400" height="220" fill="oklch(0.19 0.015 55)" />
+          <path d="M 20 40 L 380 60" stroke="oklch(0.27 0.02 55)" strokeWidth="18" fill="none" />
+          <path d="M 40 200 L 360 180" stroke="oklch(0.27 0.02 55)" strokeWidth="18" fill="none" />
+          <path d="M 100 20 L 120 220" stroke="oklch(0.27 0.02 55)" strokeWidth="14" fill="none" />
+          <path d="M 280 20 L 300 220" stroke="oklch(0.27 0.02 55)" strokeWidth="14" fill="none" />
           <path d="M 70 170 C 150 150, 220 120, 320 60" stroke="url(#g)" strokeWidth="4" strokeDasharray="6 6" fill="none" />
         </svg>
         <div className="absolute left-[16%] top-[70%] -translate-x-1/2 -translate-y-1/2">

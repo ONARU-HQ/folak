@@ -32,10 +32,10 @@ function Referral() {
           <div className="mx-auto mb-3 grid size-14 place-items-center rounded-2xl gradient-gold text-primary-foreground shadow-gold">
             <Share2 className="size-6" />
           </div>
-          <h1 className="font-display text-2xl font-medium leading-tight">
+          <h1 className="font-display text-2xl font-medium leading-tight text-warm-black">
             Give <span className="text-primary">₦2,000</span>,<br />get ₦2,000.
           </h1>
-          <p className="mx-auto mt-2 max-w-xs text-sm text-muted-foreground">
+          <p className="mx-auto mt-2 max-w-xs text-sm text-warm-black/70">
             Share your code. When friends complete their first Folak order, you both get ₦2,000 credit.
           </p>
         </div>
