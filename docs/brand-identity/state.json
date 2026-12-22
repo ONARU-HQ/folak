@@ -1,0 +1,25 @@
+{
+  "session": "folak-2026-12",
+  "outputPath": "docs/brand-identity",
+  "completedModules": [
+    "10_purpose-why.md",
+    "20_positioning.md",
+    "30_audience-niche.md",
+    "40_personality-archetype.md",
+    "50_voice-tone.md",
+    "60_narrative-story.md",
+    "70_founder-tension.md",
+    "90_SYNTHESIS.md"
+  ],
+  "inProgressModule": null,
+  "nextModule": null,
+  "participants": [],
+  "sources": [
+    "https://github.com/ONARU-HQ/folak/blob/632c9dfcb32823afa50652245f9d9264c6e838f6/src/routes/catering.tsx"
+  ],
+  "notes": [
+    "Written modules complete. Editorial proposals pending owner review.",
+    "Who approves the final headcount and by what deadline?"
+  ],
+  "lastUpdated": "2026-12-22T09:41:47Z"
+}
